@@ -1,0 +1,638 @@
+/* ==========================================================================
+   Design system "Pôr do sol" · Alice Oliveira
+   Tirado da capa do LinkedIn (capas/capa-codigo-por-do-sol.png).
+
+   Ideia: minimalista. Fundo liso, uma cor de destaque, tipografia leve.
+   A cor da capa aparece em um lugar só: o motivo de código (a assinatura).
+
+   Uso:  <link rel="stylesheet" href="por-do-sol.css">   (HTML)
+         import "./por-do-sol.css";                       (React)
+   Tema: segue o sistema; force com <html data-tema="claro"> ou "escuro".
+   Tudo fica em @layer, então qualquer CSS seu (ou Tailwind) sobrescreve sem !important.
+   ========================================================================== */
+
+@layer pds-tokens, pds-base, pds-componentes;
+
+/* --------------------------------------------------------------------------
+   1. Tokens
+   -------------------------------------------------------------------------- */
+@layer pds-tokens {
+  :root {
+    /* Paleta crua da capa: só para decoração, nunca para texto */
+    --pds-pessego: #FFCD8C;
+    --pds-salmao: #FFB496;
+    --pds-rosa: #F5A0C3;
+    --pds-lilas: #BEA5F0;
+    --pds-coral: #EB5F78;
+    --pds-roxo: #825FD2;
+    --pds-amarelo: #FFEBAA;
+    --pds-magenta: #D75096;
+
+    /* Degradê da capa: reservado para .pds-capa (no máximo um por página) */
+    --pds-degrade: linear-gradient(100deg, #FFCD8C 0%, #FFB496 33%, #F5A0C3 66%, #BEA5F0 100%);
+
+    /* Tipografia */
+    --pds-fonte: "Inter", "Inter Regular", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --pds-fonte-mono: "JetBrains Mono", "Cascadia Code", ui-monospace, Consolas, monospace;
+    --pds-tam-pp: 0.75rem;
+    --pds-tam-p: 0.875rem;
+    --pds-tam-m: 1rem;
+    --pds-tam-g: 1.25rem;
+    --pds-tam-gg: 1.75rem;
+    --pds-tam-ggg: clamp(2.25rem, 1.8rem + 2vw, 3rem);
+
+    /* Espaço e forma */
+    --pds-esp-1: 0.25rem;
+    --pds-esp-2: 0.5rem;
+    --pds-esp-3: 0.75rem;
+    --pds-esp-4: 1rem;
+    --pds-esp-5: 1.5rem;
+    --pds-esp-6: 2rem;
+    --pds-esp-7: 3rem;
+    --pds-esp-8: 4rem;
+    --pds-raio: 8px;
+    --pds-raio-p: 6px;
+    --pds-transicao: 0.3s ease;
+  }
+
+  @supports (background: linear-gradient(in oklab, red, blue)) {
+    :root {
+      /* Interpolação em OKLab: o meio continua vivo, sem acinzentar */
+      --pds-degrade: linear-gradient(100deg in oklab, #FFCD8C 0%, #FFB496 33%, #F5A0C3 66%, #BEA5F0 100%);
+    }
+  }
+
+  /* Tema escuro: fundo ameixa escura (padrão) */
+  :root,
+  [data-tema="escuro"] {
+    color-scheme: dark;
+    --pds-fundo: #150E20;
+    --pds-superficie: #221833;      /* hover de cartão, blocos */
+    --pds-borda: #352A4A;
+    --pds-texto: #F7EEFA;           /* 16,6:1 no fundo */
+    --pds-texto-suave: #CDBCDF;     /* 9,5:1 na superfície */
+    --pds-destaque: #F5A0C3;        /* rosa, 9,6:1 */
+    --pds-sobre-destaque: #150E20;  /* texto em botão: 9,6:1 */
+    --pds-tom-coral: #FF8FA2;       /* tons para etiquetas */
+    --pds-tom-roxo: #B89BF5;
+    --pds-tom-magenta: #F07CB8;
+    --pds-tom-pessego: #FFCD8C;
+    --pds-tom-forca: 22%;
+    --pds-borda-campo: #7A68A0;     /* contorno de campos: 3,9:1 */
+    --pds-sucesso: #7FD8B5;         /* 11,1:1 */
+    --pds-aviso: #FFCD8C;           /* 12,9:1 */
+    --pds-erro: #FF8FA2;            /*  8,7:1 */
+    --pds-info: #B89BF5;            /*  8,1:1 */
+    --pds-status-forca: 14%;        /* fundo dos alertas */
+    --pds-ponto: rgb(255 255 255 / 0.06);
+    --pds-codigo-opacidade: 0.8;
+  }
+
+  @media (prefers-color-scheme: light) {
+    :root:not([data-tema="escuro"]) {
+      color-scheme: light;
+      --pds-fundo: #F6ECF6;
+      --pds-superficie: #EEDFF3;
+      --pds-borda: #DCC6E8;
+      --pds-texto: #2A1A3E;
+      --pds-texto-suave: #5E4A73;
+      --pds-destaque: #A3306E;
+      --pds-sobre-destaque: #FFFFFF;
+      --pds-tom-coral: #EB5F78;
+      --pds-tom-roxo: #825FD2;
+      --pds-tom-magenta: #D75096;
+      --pds-tom-pessego: #FF9F6E;
+      --pds-tom-forca: 24%;
+      --pds-borda-campo: #8E76AA;
+      --pds-sucesso: #166347;
+      --pds-aviso: #8A4B0E;
+      --pds-erro: #A3283F;
+      --pds-info: #5E3DB0;
+      --pds-status-forca: 12%;
+      --pds-ponto: rgb(94 61 176 / 0.09);
+      --pds-codigo-opacidade: 0.9;
+    }
+  }
+
+  /* Tema claro: fundo lilás-rosado, nunca branco */
+  [data-tema="claro"] {
+    color-scheme: light;
+    --pds-fundo: #F6ECF6;
+    --pds-superficie: #EEDFF3;
+    --pds-borda: #DCC6E8;
+    --pds-texto: #2A1A3E;           /* 13,9:1 no fundo */
+    --pds-texto-suave: #5E4A73;     /*  6,8:1 */
+    --pds-destaque: #A3306E;        /* magenta, 5,7:1 */
+    --pds-sobre-destaque: #FFFFFF;  /* texto em botão: 6,6:1 */
+    --pds-tom-coral: #EB5F78;
+    --pds-tom-roxo: #825FD2;
+    --pds-tom-magenta: #D75096;
+    --pds-tom-pessego: #FF9F6E;
+    --pds-tom-forca: 24%;
+    --pds-borda-campo: #8E76AA;     /* contorno de campos: 3,4:1 */
+    --pds-sucesso: #166347;         /* 6,3:1 */
+    --pds-aviso: #8A4B0E;           /* 5,9:1 */
+    --pds-erro: #A3283F;            /* 6,2:1 */
+    --pds-info: #5E3DB0;            /* 6,6:1 */
+    --pds-status-forca: 12%;
+    --pds-ponto: rgb(94 61 176 / 0.09);
+    --pds-codigo-opacidade: 0.9;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. Base
+   -------------------------------------------------------------------------- */
+@layer pds-base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background-color: var(--pds-fundo);
+    color: var(--pds-texto);
+    font-family: var(--pds-fonte);
+    font-size: var(--pds-tam-p);
+    font-weight: 300;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 { line-height: 1.15; margin: 0 0 var(--pds-esp-3); font-weight: 500; }
+  h1 { font-size: var(--pds-tam-ggg); font-weight: 700; letter-spacing: -0.02em; }
+  h2 { font-size: var(--pds-tam-gg); font-weight: 600; letter-spacing: -0.01em; }
+  h3 { font-size: var(--pds-tam-m); }
+  p  { margin: 0 0 var(--pds-esp-4); }
+  code, kbd, pre { font-family: var(--pds-fonte-mono); font-size: 0.9em; }
+  strong { font-weight: 600; }
+  kbd {
+    padding: 0.1rem 0.4rem;
+    border: 1px solid var(--pds-borda);
+    border-bottom-width: 2px;
+    border-radius: var(--pds-raio-p);
+    background: var(--pds-superficie);
+    font-size: 0.8em;
+  }
+
+  ::selection { background: color-mix(in oklab, var(--pds-destaque) 30%, transparent); }
+
+  :focus-visible {
+    outline: 2px solid var(--pds-destaque);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. Componentes
+   -------------------------------------------------------------------------- */
+@layer pds-componentes {
+
+  /* Grade de pontos discreta (26 px, como na capa). Opcional. */
+  .pds-pontos {
+    background-image: radial-gradient(circle at center, var(--pds-ponto) 1.3px, transparent 1.7px);
+    background-size: 26px 26px;
+  }
+
+  /* A assinatura: barras de código no canto superior direito de um bloco (ex.: o hero),
+     sumindo para a esquerda. É o único lugar com as cores da capa. */
+  .pds-codigo { position: relative; isolation: isolate; }
+  .pds-codigo::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    right: 0;
+    width: min(34rem, 48%);
+    height: 100%;
+    max-height: 22rem;
+    pointer-events: none;
+    background: url("assets/codigo-abstrato.svg") right top / contain no-repeat;
+    opacity: var(--pds-codigo-opacidade);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 70%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 70%);
+  }
+  /* No celular as barras sobem para o topo do bloco, acima do texto */
+  @media (max-width: 700px) {
+    .pds-codigo::after { width: 85%; max-height: 7rem; top: -1rem; }
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-tema="escuro"]) .pds-codigo::after { background-image: url("assets/codigo-abstrato-claro.svg"); }
+  }
+  [data-tema="claro"] .pds-codigo::after,
+  [data-tema="claro"].pds-codigo::after { background-image: url("assets/codigo-abstrato-claro.svg"); }
+
+  /* As mesmas barras como bloco solto (ex.: preencher um espaço vazio do layout).
+     Use vazio, com aria-hidden="true". */
+  .pds-barras {
+    display: block;
+    width: 100%;
+    max-width: 34rem;
+    aspect-ratio: 674 / 376;
+    background: url("assets/codigo-abstrato.svg") right center / contain no-repeat;
+    opacity: var(--pds-codigo-opacidade);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 60%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 60%);
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-tema="escuro"]) .pds-barras { background-image: url("assets/codigo-abstrato-claro.svg"); }
+  }
+  [data-tema="claro"] .pds-barras { background-image: url("assets/codigo-abstrato-claro.svg"); }
+
+  /* Painel igual à capa (degradê + pontos + barras). Peça de destaque: no máximo um por página.
+     Decorativo: use vazio, com aria-hidden="true". */
+  .pds-capa {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    width: 100%;                    /* sem isso, aspect-ratio + min-height alargam o painel no celular */
+    min-height: 10rem;
+    border-radius: var(--pds-raio);
+    background: var(--pds-degrade);
+  }
+  .pds-capa::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(circle at center, rgb(255 255 255 / 0.28) 1.4px, transparent 1.8px) 0 0 / 26px 26px;
+  }
+  .pds-capa::after {
+    content: "";
+    position: absolute;
+    inset: 6% 3% 6% 35%;
+    z-index: -1;
+    background: url("assets/codigo-abstrato.svg") right center / contain no-repeat;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 45%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 45%);
+  }
+
+  /* Texto */
+  .pds-destaque { color: var(--pds-destaque); }
+  .pds-texto-suave { color: var(--pds-texto-suave); }
+
+  /* Título de seção: pequeno, peso 500, na cor de destaque */
+  .pds-secao {
+    margin: 0 0 var(--pds-esp-4);
+    font-size: var(--pds-tam-m);
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--pds-destaque);
+  }
+
+  .pds-link {
+    color: inherit;
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--pds-destaque);
+    transition: color var(--pds-transicao);
+  }
+  .pds-link:hover { color: var(--pds-destaque); }
+
+  /* Link com seta que desliza (ex.: "Currículo completo →") */
+  .pds-link-seta {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--pds-esp-2);
+    color: var(--pds-texto);
+    font-size: var(--pds-tam-p);
+    font-weight: 500;
+    text-decoration: none;
+    transition: color var(--pds-transicao), transform var(--pds-transicao);
+  }
+  .pds-link-seta::after { content: "→"; transition: transform var(--pds-transicao); }
+  .pds-link-seta:hover { color: var(--pds-destaque); }
+  .pds-link-seta:hover::after { transform: translateX(6px); }
+
+  /* Botão: cor lisa, na cor de destaque. Use um principal por tela. */
+  .pds-botao {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--pds-esp-2);
+    padding: 0.6rem 1.1rem;
+    border: 1px solid var(--pds-destaque);
+    border-radius: var(--pds-raio);
+    background: var(--pds-destaque);
+    color: var(--pds-sobre-destaque);
+    font: 500 var(--pds-tam-p) / 1.2 var(--pds-fonte);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color var(--pds-transicao), color var(--pds-transicao);
+  }
+  .pds-botao:hover { background: color-mix(in oklab, var(--pds-destaque) 85%, var(--pds-texto)); }
+
+  .pds-botao--contorno {
+    background: transparent;
+    color: var(--pds-texto);
+    border-color: var(--pds-borda);
+  }
+  .pds-botao--contorno:hover { background: transparent; border-color: var(--pds-destaque); color: var(--pds-destaque); }
+
+  /* Cartão: sem borda nem sombra; ganha fundo no hover */
+  .pds-cartao {
+    display: block;
+    padding: var(--pds-esp-5) var(--pds-esp-4);
+    border-radius: var(--pds-raio);
+    color: inherit;
+    text-decoration: none;
+    transition: background-color var(--pds-transicao);
+  }
+  .pds-cartao:hover, .pds-cartao--fixo { background: var(--pds-superficie); }
+  .pds-cartao:hover .pds-cartao__titulo { color: var(--pds-destaque); }
+  .pds-cartao__titulo { transition: color var(--pds-transicao); }
+
+  /* Etiquetas: lisas, cantos suaves. Alterne as cores, como as barras da capa. */
+  .pds-etiqueta {
+    --pds-etiqueta-cor: var(--pds-tom-roxo);
+    display: inline-flex;
+    align-items: center;
+    padding: 0.3rem 0.6rem;
+    border-radius: var(--pds-raio-p);
+    background: color-mix(in oklab, var(--pds-etiqueta-cor) var(--pds-tom-forca), var(--pds-fundo));
+    color: var(--pds-texto);
+    font-size: var(--pds-tam-pp);
+    font-weight: 400;
+    white-space: nowrap;
+  }
+  .pds-etiqueta--coral   { --pds-etiqueta-cor: var(--pds-tom-coral); }
+  .pds-etiqueta--roxo    { --pds-etiqueta-cor: var(--pds-tom-roxo); }
+  .pds-etiqueta--magenta { --pds-etiqueta-cor: var(--pds-tom-magenta); }
+  .pds-etiqueta--pessego { --pds-etiqueta-cor: var(--pds-tom-pessego); }
+
+  .pds-divisor {
+    height: 1px;
+    border: 0;
+    background: var(--pds-borda);
+    margin: var(--pds-esp-6) 0;
+  }
+
+  /* Texto só para leitor de tela */
+  .pds-apenas-leitor {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .pds-botao--pequeno { padding: 0.4rem 0.8rem; font-size: var(--pds-tam-pp); }
+  .pds-botao:disabled, .pds-botao[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
+
+  /* ---------- Formulário ---------- */
+  .pds-campo { display: flex; flex-direction: column; gap: 0.35rem; }
+  .pds-rotulo { font-size: var(--pds-tam-p); font-weight: 500; color: var(--pds-texto); }
+  .pds-ajuda { font-size: var(--pds-tam-pp); color: var(--pds-texto-suave); }
+
+  /* Use em <input>, <textarea> e <select> */
+  .pds-entrada {
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--pds-borda-campo);
+    border-radius: var(--pds-raio);
+    background: var(--pds-fundo);
+    color: var(--pds-texto);
+    font: 400 var(--pds-tam-p) / 1.4 var(--pds-fonte);
+    transition: border-color var(--pds-transicao);
+  }
+  .pds-entrada::placeholder { color: var(--pds-texto-suave); opacity: 1; }
+  .pds-entrada:hover { border-color: var(--pds-destaque); }
+  .pds-entrada:focus-visible { outline: 2px solid var(--pds-destaque); outline-offset: 1px; border-color: var(--pds-destaque); }
+  .pds-entrada:disabled { opacity: 0.55; cursor: not-allowed; }
+  textarea.pds-entrada { min-height: 6rem; resize: vertical; }
+  select.pds-entrada {
+    appearance: none;
+    padding-right: 2.25rem;
+    background-image:
+      linear-gradient(45deg, transparent 50%, currentColor 50%),
+      linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-position: calc(100% - 1.15rem) 55%, calc(100% - 0.8rem) 55%;
+    background-size: 0.35rem 0.35rem;
+    background-repeat: no-repeat;
+  }
+  /* Erro: no campo, aria-invalid="true"; no wrapper, .pds-campo--erro */
+  .pds-entrada[aria-invalid="true"], .pds-campo--erro .pds-entrada { border-color: var(--pds-erro); }
+  .pds-campo--erro .pds-ajuda { color: var(--pds-erro); }
+
+  /* Checkbox e radio nativos, na cor de destaque */
+  .pds-opcao { display: inline-flex; align-items: center; gap: 0.5rem; font-size: var(--pds-tam-p); cursor: pointer; }
+  .pds-opcao input:not(.pds-chave) { width: 1rem; height: 1rem; margin: 0; accent-color: var(--pds-destaque); cursor: pointer; }
+
+  /* Interruptor: <input type="checkbox" role="switch" class="pds-chave"> */
+  .pds-chave {
+    appearance: none;
+    flex: none;
+    width: 2.25rem;
+    height: 1.25rem;
+    margin: 0;
+    border-radius: 999px;
+    background:
+      radial-gradient(circle at 0.625rem 50%, var(--pds-fundo) 0.42rem, transparent 0.47rem),
+      var(--pds-borda-campo);
+    cursor: pointer;
+    transition: background-color var(--pds-transicao);
+  }
+  .pds-chave:checked {
+    background:
+      radial-gradient(circle at calc(100% - 0.625rem) 50%, var(--pds-fundo) 0.42rem, transparent 0.47rem),
+      var(--pds-destaque);
+  }
+
+  /* ---------- Navegação ---------- */
+  .pds-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--pds-esp-4);
+    padding: var(--pds-esp-4) 0;
+    border-bottom: 1px solid var(--pds-borda);
+  }
+  .pds-nav__marca { color: var(--pds-texto); font-weight: 700; text-decoration: none; }
+  .pds-nav__links { display: flex; flex-wrap: wrap; gap: var(--pds-esp-5); margin: 0; padding: 0; list-style: none; }
+  .pds-nav__link { color: var(--pds-texto-suave); font-weight: 500; text-decoration: none; transition: color var(--pds-transicao); }
+  .pds-nav__link:hover, .pds-nav__link[aria-current="page"] { color: var(--pds-destaque); }
+
+  /* Abas: role="tablist" no grupo, role="tab" + aria-selected em cada botão */
+  .pds-abas { display: flex; gap: var(--pds-esp-5); box-shadow: inset 0 -1px var(--pds-borda); overflow-x: auto; scrollbar-width: none; }
+  .pds-aba {
+    appearance: none;
+    padding: 0.6rem 0;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: none;
+    color: var(--pds-texto-suave);
+    font: 500 var(--pds-tam-p) / 1.2 var(--pds-fonte);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color var(--pds-transicao), border-color var(--pds-transicao);
+  }
+  .pds-aba:hover { color: var(--pds-texto); }
+  .pds-aba[aria-selected="true"] { color: var(--pds-destaque); border-bottom-color: var(--pds-destaque); }
+
+  /* ---------- Feedback ---------- */
+  /* Alerta: role="status" (ou role="alert" para erro urgente) */
+  .pds-alerta {
+    --pds-alerta-cor: var(--pds-info);
+    padding: 0.85rem 1rem;
+    border-left: 3px solid var(--pds-alerta-cor);
+    border-radius: var(--pds-raio);
+    background: color-mix(in oklab, var(--pds-alerta-cor) var(--pds-status-forca), var(--pds-fundo));
+    color: var(--pds-texto);
+    font-size: var(--pds-tam-p);
+  }
+  .pds-alerta p { margin: 0; }
+  .pds-alerta__titulo { display: block; margin-bottom: 0.15rem; color: var(--pds-alerta-cor); font-weight: 600; }
+  .pds-alerta--sucesso { --pds-alerta-cor: var(--pds-sucesso); }
+  .pds-alerta--aviso   { --pds-alerta-cor: var(--pds-aviso); }
+  .pds-alerta--erro    { --pds-alerta-cor: var(--pds-erro); }
+
+  /* Status: bolinha + texto (ex.: "No ar", "Em andamento") */
+  .pds-status { display: inline-flex; align-items: center; gap: 0.45rem; font-size: var(--pds-tam-p); }
+  .pds-status::before {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--pds-status-cor, var(--pds-texto-suave));
+  }
+  .pds-status--sucesso { --pds-status-cor: var(--pds-sucesso); }
+  .pds-status--aviso   { --pds-status-cor: var(--pds-aviso); }
+  .pds-status--erro    { --pds-status-cor: var(--pds-erro); }
+  .pds-status--info    { --pds-status-cor: var(--pds-info); }
+
+  .pds-progresso {
+    appearance: none;
+    width: 100%;
+    height: 0.5rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--pds-superficie);
+    overflow: hidden;
+  }
+  .pds-progresso::-webkit-progress-bar { background: var(--pds-superficie); border-radius: 999px; }
+  .pds-progresso::-webkit-progress-value { background: var(--pds-destaque); border-radius: 999px; }
+  .pds-progresso::-moz-progress-bar { background: var(--pds-destaque); border-radius: 999px; }
+
+  /* Carregando: use com role="status" e um texto escondido ou aria-label */
+  .pds-carregando {
+    display: inline-block;
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 2px solid var(--pds-borda);
+    border-top-color: var(--pds-destaque);
+    border-radius: 50%;
+    animation: pds-girar 0.8s linear infinite;
+  }
+  .pds-esqueleto {
+    display: block;
+    height: 0.9rem;
+    border-radius: var(--pds-raio-p);
+    background: var(--pds-superficie);
+    animation: pds-pulsar 1.6s ease-in-out infinite;
+  }
+  @keyframes pds-girar { to { transform: rotate(1turn); } }
+  @keyframes pds-pulsar { 50% { opacity: 0.45; } }
+
+  /* Estado vazio: pode levar .pds-barras pequenas como ilustração */
+  .pds-vazio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--pds-esp-2);
+    padding: var(--pds-esp-7) var(--pds-esp-5);
+    border: 1px dashed var(--pds-borda-campo);
+    border-radius: var(--pds-raio);
+    color: var(--pds-texto-suave);
+    text-align: center;
+  }
+  .pds-vazio .pds-barras { max-width: 9rem; margin-bottom: var(--pds-esp-2); }
+  .pds-vazio strong { color: var(--pds-texto); }
+
+  /* ---------- Dados ---------- */
+  .pds-tabela-rolagem { overflow-x: auto; }
+  .pds-tabela { width: 100%; border-collapse: collapse; font-size: var(--pds-tam-p); }
+  .pds-tabela th {
+    padding: 0.6rem 0.75rem;
+    border-bottom: 1px solid var(--pds-borda-campo);
+    color: var(--pds-texto-suave);
+    font-weight: 500;
+    text-align: left;
+    white-space: nowrap;
+  }
+  .pds-tabela td { padding: 0.7rem 0.75rem; border-bottom: 1px solid var(--pds-borda); }
+  .pds-tabela tbody tr { transition: background-color var(--pds-transicao); }
+  .pds-tabela tbody tr:hover { background: var(--pds-superficie); }
+
+  .pds-bloco-codigo {
+    margin: 0;
+    padding: var(--pds-esp-4) var(--pds-esp-5);
+    border: 1px solid var(--pds-borda);
+    border-radius: var(--pds-raio);
+    background: var(--pds-superficie);
+    color: var(--pds-texto);
+    font-size: 0.8rem;
+    line-height: 1.6;
+    overflow-x: auto;
+  }
+  .pds-bloco-codigo code { font-size: inherit; }
+
+  /* Avatar: iniciais ou <img>; fundo tingido, nunca branco */
+  .pds-avatar {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    overflow: hidden;
+    background: color-mix(in oklab, var(--pds-destaque) 22%, var(--pds-fundo));
+    color: var(--pds-texto);
+    font-size: var(--pds-tam-p);
+    font-weight: 600;
+  }
+  .pds-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* ---------- Sobreposições ---------- */
+  /* Diálogo: <dialog class="pds-dialogo">, aberto com showModal() */
+  .pds-dialogo {
+    width: min(28rem, calc(100% - 2rem));
+    padding: var(--pds-esp-5);
+    border: 1px solid var(--pds-borda);
+    border-radius: var(--pds-raio);
+    background: var(--pds-fundo);
+    color: var(--pds-texto);
+  }
+  .pds-dialogo::backdrop { background: rgb(21 14 32 / 0.6); }
+  .pds-dialogo h2 { font-size: var(--pds-tam-g); }
+  .pds-dialogo__acoes { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--pds-esp-3); margin-top: var(--pds-esp-5); }
+
+  /* Dica no hover/foco: data-pds-dica="texto". Repita o texto em aria-label para leitores de tela. */
+  [data-pds-dica] { position: relative; }
+  [data-pds-dica]::after {
+    content: attr(data-pds-dica);
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    z-index: 10;
+    transform: translateX(-50%);
+    padding: 0.3rem 0.55rem;
+    border-radius: var(--pds-raio-p);
+    background: var(--pds-texto);
+    color: var(--pds-fundo);
+    font: 500 var(--pds-tam-pp) / 1.3 var(--pds-fonte);
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s ease;
+  }
+  [data-pds-dica]:hover::after, [data-pds-dica]:focus-visible::after { opacity: 1; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pds-botao, .pds-cartao, .pds-link, .pds-link-seta, .pds-link-seta::after, .pds-cartao__titulo,
+    .pds-entrada, .pds-chave, .pds-nav__link, .pds-aba, .pds-tabela tbody tr { transition: none; }
+    .pds-esqueleto { animation: none; }
+    .pds-carregando { animation-duration: 2.4s; }
+  }
+}

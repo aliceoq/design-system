@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design system Pôr do sol</title>
+  <meta name="description" content="Design system minimalista em CSS puro, tirado da capa do LinkedIn de Alice Oliveira.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="por-do-sol.css">
+  <style>
+    /* Só o layout da documentação. Tudo o que é visual vem do por-do-sol.css. */
+    html { scroll-behavior: smooth; scroll-padding-top: 2rem; }
+    .doc { display: grid; grid-template-columns: 15.5rem minmax(0, 1fr); min-height: 100vh; }
+
+    /* Menu lateral */
+    .lateral {
+      position: sticky; top: 0; height: 100vh; overflow-y: auto;
+      padding: 1.5rem 1.25rem 3rem;
+      border-right: 1px solid var(--pds-borda);
+    }
+    .lateral__topo { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: 1.25rem; }
+    .marca { color: var(--pds-texto); font-weight: 700; text-decoration: none; }
+    .tema { background: none; border: 0; padding: .25rem .35rem; color: var(--pds-texto-suave); font: inherit; font-size: var(--pds-tam-p); cursor: pointer; border-radius: var(--pds-raio-p); }
+    .tema:hover { color: var(--pds-destaque); }
+    .menu > summary { display: none; }
+    .filtro { position: relative; margin-bottom: 1.25rem; }
+    .filtro kbd { position: absolute; right: .6rem; top: 50%; transform: translateY(-50%); pointer-events: none; }
+    .menu h2 { margin: 1.5rem 0 .4rem; color: var(--pds-texto-suave); font-size: var(--pds-tam-pp); font-weight: 500; }
+    .menu ul { margin: 0; padding: 0; list-style: none; }
+    .menu a { display: block; padding: .3rem .6rem; margin: 0 -.6rem; border-radius: var(--pds-raio-p); font-size: var(--pds-tam-p); }
+    .menu a[aria-current="true"] { color: var(--pds-destaque); background: var(--pds-superficie); }
+    .menu__vazio { display: none; color: var(--pds-texto-suave); font-size: var(--pds-tam-p); }
+
+    /* Conteúdo */
+    .conteudo { width: 100%; max-width: 54rem; margin: 0 auto; padding: 0 3rem 8rem; }
+    .abertura { padding: 7rem 0 3rem; }
+    .abertura h1 { margin-bottom: 1rem; }
+    .abertura p { max-width: 30rem; }
+    .acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; margin-top: 1.75rem; }
+
+    .tela { position: relative; z-index: 1; background: var(--pds-fundo); margin-top: 3.5rem; border: 1px solid var(--pds-borda); border-radius: var(--pds-raio); overflow: hidden; }
+    .tela .pds-nav { padding: .9rem 1.25rem; }
+    .tela__corpo { display: grid; gap: 1.25rem; padding: 1.5rem 1.25rem 1.75rem; }
+    .tela__titulo { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .tela__titulo h2 { margin: 0; font-size: var(--pds-tam-g); font-weight: 600; }
+    .tela .pds-etiqueta { margin-right: .3rem; }
+
+    .parte { padding-top: 5rem; }
+    .parte > h2 { margin-bottom: .5rem; }
+    .parte > p { max-width: 36rem; }
+    .bloco { padding-top: 3.5rem; }
+    .bloco > h3 { margin-bottom: .35rem; }
+    .bloco > p { max-width: 36rem; color: var(--pds-texto-suave); }
+    .bloco > p code, .parte > p code { color: var(--pds-texto); }
+
+    /* Exemplo + código */
+    .caixa { margin-top: 1.25rem; border: 1px solid var(--pds-borda); border-radius: var(--pds-raio); }
+    .caixa__barra { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0 .5rem 0 1.25rem; box-shadow: inset 0 -1px var(--pds-borda); }
+    .caixa__barra .pds-abas { box-shadow: none; }
+    .exemplo { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.25rem; padding: 2rem 1.25rem; }
+    .exemplo[hidden] { display: none; }
+    .exemplo--coluna { flex-direction: column; align-items: stretch; }
+    .exemplo--grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); align-items: start; }
+    .caixa .pds-bloco-codigo { border: 0; border-radius: 0 0 var(--pds-raio) var(--pds-raio); max-height: 26rem; }
+    .uso { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin: 1rem 0 0; font-size: var(--pds-tam-p); }
+    .uso dt { font-weight: 500; }
+    .uso dd { margin: .2rem 0 0; color: var(--pds-texto-suave); }
+    .a11y { margin-top: .75rem; font-size: var(--pds-tam-p); color: var(--pds-texto-suave); }
+    .a11y strong { color: var(--pds-texto); font-weight: 500; }
+
+    /* Fundamentos */
+    .grade { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); margin-top: 1.25rem; }
+    .amostra { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+    .amostra__cor { display: block; height: 3.5rem; border-radius: var(--pds-raio); box-shadow: inset 0 0 0 1px var(--pds-borda); transition: transform .15s ease; }
+    .amostra:hover .amostra__cor { transform: translateY(-2px); }
+    .amostra__nome { display: block; margin-top: .45rem; font-size: var(--pds-tam-p); font-weight: 500; }
+    .amostra__info { display: block; color: var(--pds-texto-suave); font-size: var(--pds-tam-pp); line-height: 1.5; }
+    .amostra__info code { font-size: .7rem; }
+    .tipos { display: grid; gap: 1.25rem; margin-top: 1.5rem; }
+    .tipo { display: grid; grid-template-columns: 9rem 1fr; align-items: baseline; gap: 1rem; }
+    .tipo > span { color: var(--pds-texto-suave); font-size: var(--pds-tam-pp); }
+    .tipo > :last-child { margin: 0; }
+    .espacos { display: grid; gap: .5rem; margin-top: 1.25rem; }
+    .espaco { display: grid; grid-template-columns: 7.5rem 1fr; align-items: center; gap: 1rem; font-size: var(--pds-tam-pp); color: var(--pds-texto-suave); }
+    .espaco i { display: block; height: .75rem; border-radius: 2px; background: var(--pds-destaque); }
+    .raios { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 1.5rem; font-size: var(--pds-tam-pp); color: var(--pds-texto-suave); }
+    .raios i { display: block; width: 5rem; height: 3.5rem; margin-bottom: .4rem; border: 1px solid var(--pds-borda-campo); background: var(--pds-superficie); }
+
+    /* Começar e IA */
+    .passos { margin-top: 1.25rem; }
+    .painel[hidden] { display: none; }
+    .ia { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 1.25rem; }
+
+    .aviso-copia { position: fixed; left: 50%; bottom: 1.5rem; transform: translate(-50%, 1rem); opacity: 0; z-index: 20;
+      padding: .55rem 1rem; border-radius: var(--pds-raio); background: var(--pds-texto); color: var(--pds-fundo);
+      font-size: var(--pds-tam-p); font-weight: 500; pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
+    .aviso-copia.visivel { opacity: 1; transform: translate(-50%, 0); }
+
+    .rodape { margin-top: 6rem; padding-top: 1.5rem; border-top: 1px solid var(--pds-borda); font-size: var(--pds-tam-p); color: var(--pds-texto-suave); }
+
+    /* Celular: o menu vira uma barra no topo */
+    @media (max-width: 860px) {
+      .doc { grid-template-columns: minmax(0, 1fr); }
+      .lateral { z-index: 10; height: auto; max-height: 100vh; padding: .75rem 1.25rem; border-right: 0; border-bottom: 1px solid var(--pds-borda); background: var(--pds-fundo); }
+      .lateral__topo { margin: 0; }
+      .menu > summary { display: inline-flex; margin-top: .25rem; list-style: none; cursor: pointer; color: var(--pds-texto); font-weight: 500; font-size: var(--pds-tam-p); }
+      .menu > summary::-webkit-details-marker { display: none; }
+      .menu[open] { padding-bottom: 1rem; }
+      .menu[open] > summary { margin-bottom: 1rem; color: var(--pds-destaque); }
+      .conteudo { padding: 0 1.25rem 6rem; }
+      .abertura { padding-top: 8rem; }
+      .uso { grid-template-columns: 1fr; gap: .75rem; }
+      .tipo { grid-template-columns: 1fr; gap: .25rem; }
+      .tela__corpo .pds-tabela th:nth-child(2), .tela__corpo .pds-tabela td:nth-child(2) { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .amostra__cor, .aviso-copia { transition: none; } }
+  </style>
+</head>
+<body>
+<div class="doc">
+
+  <!-- ================= Menu ================= -->
+  <aside class="lateral">
+    <div class="lateral__topo">
+      <a class="marca" href="#inicio">Pôr do sol</a>
+      <button class="tema" id="tema" type="button" aria-label="Trocar tema claro ou escuro">◐ tema</button>
+    </div>
+    <details class="menu" id="menu">
+      <summary>Menu</summary>
+      <div class="filtro">
+        <label class="pds-apenas-leitor" for="filtro">Filtrar o menu</label>
+        <input class="pds-entrada" id="filtro" type="search" placeholder="Filtrar" autocomplete="off">
+        <kbd aria-hidden="true">/</kbd>
+      </div>
+      <nav aria-label="Seções" id="indice"></nav>
+      <p class="menu__vazio" id="menu-vazio">Nada com esse nome.</p>
+    </details>
+  </aside>
+
+  <main class="conteudo" id="inicio">
+
+    <!-- ================= Abertura ================= -->
+    <header class="abertura pds-codigo">
+      <h1>Pôr do sol</h1>
+      <p class="pds-texto-suave">Um design system minimalista em CSS puro, tirado da capa do meu LinkedIn. Fundo liso, uma cor de destaque e as barras de código como assinatura. Funciona em HTML, React e Tailwind.</p>
+      <div class="acoes">
+        <a class="pds-botao" href="#comecar">Começar</a>
+        <a class="pds-link-seta" href="https://github.com/aliceoq/design-system">Ver no GitHub</a>
+        <a class="pds-link" href="por-do-sol.css" download>Baixar o CSS</a>
+      </div>
+
+      <div class="tela" inert aria-label="Exemplo de tela montada só com componentes do sistema">
+        <nav class="pds-nav">
+          <a class="pds-nav__marca" href="#">meus projetos</a>
+          <ul class="pds-nav__links">
+            <li><a class="pds-nav__link" href="#" aria-current="page">Projetos</a></li>
+            <li><a class="pds-nav__link" href="#">Notas</a></li>
+            <li><a class="pds-nav__link" href="#">Sobre</a></li>
+          </ul>
+        </nav>
+        <div class="tela__corpo">
+          <div class="tela__titulo">
+            <h2>Projetos</h2>
+            <button class="pds-botao pds-botao--pequeno" type="button">Novo projeto</button>
+          </div>
+          <div class="pds-alerta pds-alerta--sucesso"><strong class="pds-alerta__titulo">Deploy feito</strong><p>O portfólio está no ar com o tema novo.</p></div>
+          <div class="pds-tabela-rolagem">
+            <table class="pds-tabela">
+              <thead><tr><th>Projeto</th><th>Stack</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>Portfólio</td><td><span class="pds-etiqueta pds-etiqueta--coral">React</span><span class="pds-etiqueta pds-etiqueta--roxo">TypeScript</span></td><td><span class="pds-status pds-status--sucesso">No ar</span></td></tr>
+                <tr><td>API de pedidos</td><td><span class="pds-etiqueta pds-etiqueta--magenta">C#/.NET</span><span class="pds-etiqueta pds-etiqueta--pessego">SQL Server</span></td><td><span class="pds-status pds-status--aviso">Em andamento</span></td></tr>
+                <tr><td>Design system</td><td><span class="pds-etiqueta pds-etiqueta--roxo">CSS</span></td><td><span class="pds-status pds-status--info">Planejado</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================= Começar ================= -->
+    <section class="parte" id="comecar" data-grupo="Início" data-titulo="Começar">
+      <h2>Começar</h2>
+      <p class="pds-texto-suave">Copie <code>por-do-sol.css</code> e a pasta <code>assets/</code> para o projeto e importe o CSS antes do seu. A fonte é a Inter. O tema segue o sistema; para forçar, use <code>data-tema="claro"</code> ou <code>"escuro"</code> no <code>&lt;html&gt;</code>.</p>
+      <div class="caixa passos">
+        <div class="caixa__barra">
+          <div class="pds-abas" role="tablist" aria-label="Forma de instalar">
+            <button class="pds-aba" role="tab" type="button" aria-selected="true">HTML</button>
+            <button class="pds-aba" role="tab" type="button" aria-selected="false">React</button>
+            <button class="pds-aba" role="tab" type="button" aria-selected="false">Tailwind v4</button>
+          </div>
+          <button class="pds-botao pds-botao--contorno pds-botao--pequeno" type="button" data-copiar-painel>Copiar</button>
+        </div>
+        <pre class="pds-bloco-codigo painel" role="tabpanel"><code>&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;
+&lt;link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"&gt;
+&lt;link rel="stylesheet" href="por-do-sol.css"&gt;
+&lt;link rel="stylesheet" href="meu-estilo.css"&gt;</code></pre>
+        <pre class="pds-bloco-codigo painel" role="tabpanel" hidden><code>// main.tsx: antes do CSS do projeto
+import "./design-system/por-do-sol.css";
+import "./index.css";
+
+// Componentes usam as classes normalmente
+export function Projeto() {
+  return &lt;a className="pds-cartao" href="/projeto"&gt;...&lt;/a&gt;;
+}
+
+// Botão de tema: só troca o atributo
+document.documentElement.dataset.tema = "claro";</code></pre>
+        <pre class="pds-bloco-codigo painel" role="tabpanel" hidden><code>/* app.css: importe o tailwind.css do sistema no lugar do "tailwindcss" */
+@import "./design-system/tailwind.css";
+
+/* As cores viram classes: */
+/* bg-fundo, bg-superficie, text-texto, text-texto-suave, */
+/* text-destaque, border-borda, text-erro, bg-sucesso... */</code></pre>
+      </div>
+    </section>
+
+    <!-- ================= IA ================= -->
+    <section class="parte" id="ia" data-grupo="Início" data-titulo="Usar com IA">
+      <h2>Usar com IA</h2>
+      <p class="pds-texto-suave">O <code>DESIGN.md</code> tem as regras escritas para IA: tokens, classes e o que nunca fazer. Copie e cole no começo do prompt, ou deixe o arquivo na raiz do projeto.</p>
+      <div class="ia">
+        <button class="pds-botao" type="button" id="copiar-ia">Copiar regras para o prompt</button>
+        <a class="pds-link-seta" href="https://github.com/aliceoq/design-system/blob/main/DESIGN.md">Ver o DESIGN.md</a>
+      </div>
+    </section>
+
+    <!-- ================= Fundamentos ================= -->
+    <section class="parte" id="cores" data-grupo="Fundamentos" data-titulo="Cores">
+      <h2>Cores</h2>
+      <p class="pds-texto-suave">Use sempre a variável, nunca o hex: os valores mudam sozinhos entre claro e escuro. O número é o contraste com o fundo, no tema atual. Clique numa cor para copiar a variável.</p>
+      <h3 style="margin-top:2rem">Tema</h3>
+      <div class="grade" id="cores-tema"></div>
+      <h3 style="margin-top:2rem">Status</h3>
+      <div class="grade" id="cores-status"></div>
+      <h3 style="margin-top:2rem">Paleta da capa</h3>
+      <p class="pds-texto-suave">Só decoração e etiquetas. Como texto, não passam no contraste.</p>
+      <div class="grade" id="cores-paleta"></div>
+    </section>
+
+    <section class="parte" id="tipografia" data-grupo="Fundamentos" data-titulo="Tipografia">
+      <h2>Tipografia</h2>
+      <p class="pds-texto-suave">Inter, leve. Corpo em 300, títulos de seção em 500, nome e h1 em 700.</p>
+      <div class="tipos">
+        <div class="tipo"><span>h1 · 700 · até 3rem</span><p style="font-size:var(--pds-tam-ggg);font-weight:700;letter-spacing:-.02em;line-height:1.15">Alice Oliveira</p></div>
+        <div class="tipo"><span>h2 · 600 · 1.75rem</span><p style="font-size:var(--pds-tam-gg);font-weight:600;line-height:1.15">Projetos</p></div>
+        <div class="tipo"><span>h3 · 500 · 1rem</span><p style="font-size:var(--pds-tam-m);font-weight:500">Encurtador de links</p></div>
+        <div class="tipo"><span>.pds-secao</span><p class="pds-secao">Experiência</p></div>
+        <div class="tipo"><span>corpo · 300 · .875rem</span><p>Texto leve, com <strong>negrito em 600</strong> e um <a class="pds-link" href="#tipografia">link sublinhado</a>.</p></div>
+        <div class="tipo"><span>.pds-texto-suave</span><p class="pds-texto-suave">Datas, descrições e textos de apoio.</p></div>
+        <div class="tipo"><span>mono</span><p><code>var(--pds-fonte-mono)</code></p></div>
+      </div>
+    </section>
+
+    <section class="parte" id="espacos" data-grupo="Fundamentos" data-titulo="Espaços e raios">
+      <h2>Espaços e raios</h2>
+      <p class="pds-texto-suave">Uma escala de 8 espaços e dois raios. Separe blocos com espaço; use <code>.pds-divisor</code> só quando o espaço não bastar.</p>
+      <div class="espacos" id="espacos-lista"></div>
+      <div class="raios">
+        <span><i style="border-radius:var(--pds-raio)"></i><code>--pds-raio</code> 8px</span>
+        <span><i style="border-radius:var(--pds-raio-p)"></i><code>--pds-raio-p</code> 6px</span>
+      </div>
+    </section>
+
+    <section class="parte" id="assinatura" data-grupo="Fundamentos" data-titulo="Assinatura">
+      <h2>Assinatura</h2>
+      <p class="pds-texto-suave">As barras de código da capa: é o que faz um projeto parecer meu. Use uma das três peças por página.</p>
+
+      <div class="bloco">
+        <h3><code>.pds-codigo</code></h3>
+        <p>Põe as barras no canto superior direito de um bloco, sumindo para a esquerda. É o que está no topo desta página.</p>
+        <pre class="pds-bloco-codigo" style="margin-top:1.25rem"><code>&lt;header class="pds-codigo"&gt;
+  &lt;h1&gt;Alice Oliveira&lt;/h1&gt;
+&lt;/header&gt;</code></pre>
+        <dl class="uso"><div><dt>Use quando</dt><dd>For o hero ou o cabeçalho principal.</dd></div><div><dt>Evite quando</dt><dd>Já houver <code>.pds-barras</code> ou <code>.pds-capa</code> na mesma tela.</dd></div></dl>
+      </div>
+
+      <div class="bloco">
+        <h3><code>.pds-barras</code></h3>
+        <p>As mesmas barras como um bloco solto, para preencher um espaço vazio do layout.</p>
+        <div class="exemplo">
+          <span class="pds-barras" aria-hidden="true"></span>
+        </div>
+        <dl class="uso"><div><dt>Use quando</dt><dd>Sobrar espaço numa coluna, como no portfólio.</dd></div><div><dt>Evite quando</dt><dd>O bloco precisar carregar informação: é só decoração.</dd></div></dl>
+      </div>
+
+      <div class="bloco">
+        <h3><code>.pds-capa</code></h3>
+        <p>O painel com o degradê da capa. É o único lugar do sistema com degradê.</p>
+        <div class="exemplo exemplo--coluna">
+          <div class="pds-capa" aria-hidden="true"></div>
+        </div>
+        <dl class="uso"><div><dt>Use quando</dt><dd>Quiser um banner para um projeto. No máximo um por página.</dd></div><div><dt>Evite quando</dt><dd>For pôr texto em cima: a arte nunca tem palavras.</dd></div></dl>
+      </div>
+    </section>
+
+    <!-- ================= Componentes ================= -->
+    <section class="parte" id="componentes">
+      <h2>Componentes</h2>
+      <p class="pds-texto-suave">Cada exemplo é o próprio código: a aba Código mostra exatamente o que está na tela.</p>
+
+      <div class="bloco" id="botao" data-grupo="Componentes" data-titulo="Botão">
+        <h3>Botão</h3>
+        <p>Ação principal lisa, na cor de destaque. Ação secundária com contorno.</p>
+        <div class="exemplo">
+          <button class="pds-botao" type="button">Salvar</button>
+          <button class="pds-botao pds-botao--contorno" type="button">Cancelar</button>
+          <button class="pds-botao pds-botao--pequeno" type="button">Pequeno</button>
+          <button class="pds-botao" type="button" disabled>Desativado</button>
+        </div>
+        <dl class="uso"><div><dt>Use quando</dt><dd>A pessoa for fazer algo: salvar, enviar, abrir.</dd></div><div><dt>Evite quando</dt><dd>For só ir para outra página: use link. E nunca dois botões lisos lado a lado.</dd></div></dl>
+      </div>
+
+      <div class="bloco" id="link" data-grupo="Componentes" data-titulo="Link">
+        <h3>Link</h3>
+        <p>Sublinhado com traço na cor de destaque, ou com seta que desliza no hover.</p>
+        <div class="exemplo">
+          <a class="pds-link" href="#link">Ver no GitHub</a>
+          <a class="pds-link-seta" href="#link">Currículo completo</a>
+        </div>
+        <dl class="uso"><div><dt>Use quando</dt><dd><code>.pds-link</code> no meio do texto; <code>.pds-link-seta</code> sozinho, levando para outra página.</dd></div><div><dt>Evite quando</dt><dd>O texto for "clique aqui": o link precisa dizer para onde vai.</dd></div></dl>
+      </div>
+
+      <div class="bloco" id="navegacao" data-grupo="Componentes" data-titulo="Navegação">
+        <h3>Navegação</h3>
+        <p>Barra com a marca e os links principais.</p>
+        <div class="exemplo exemplo--coluna">
+          <nav class="pds-nav" aria-label="Principal">
+            <a class="pds-nav__marca" href="#navegacao">Alice Oliveira</a>
+            <ul class="pds-nav__links">
+              <li><a class="pds-nav__link" href="#navegacao" aria-current="page">Projetos</a></li>
+              <li><a class="pds-nav__link" href="#navegacao">Sobre</a></li>
+              <li><a class="pds-nav__link" href="#navegacao">Contato</a></li>
+            </ul>
+          </nav>
+        </div>
+        <dl class="uso"><div><dt>Use quando</dt><dd>O site tiver mais de uma página.</dd></div><div><dt>Evite quando</dt><dd>Houver mais de 5 links: agrupe ou mova para o rodapé.</dd></div></dl>
+        <p class="a11y"><strong>Acessibilidade:</strong> marque a página atual com <code>aria-current="page"</code>.</p>
+      </div>
+
+      <div class="bloco" id="abas" data-grupo="Componentes" data-titulo="Abas">
+        <h3>Abas</h3>
+        <p>Troca entre visões do mesmo conteúdo, sem sair da página.</p>
+        <div class="exemplo exemplo--coluna">
+          <div class="pds-abas" role="tablist" aria-label="Detalhes do projeto">
+            <button class="pds-aba" role="tab" type="button" aria-selected="true">Visão geral</button>
+            <button class="pds-aba" role="tab" type="button" aria-selected="false">Código</button>
+            <button class="pds-aba" role="tab" type="button" aria-selected="false">Histórico</button>
+          </div>
+        </div>
+        <dl class="uso"><div><dt>Use quando</dt><dd>As visões forem do mesmo item e só uma for necessária por vez.</dd></div><div><dt>Evite quando</dt><dd>For navegação entre páginas: use a barra de navegação.</dd></div></dl>
+        <p class="a11y"><strong>Acessibilidade:</strong> <code>role="tablist"</code>, <code>role="tab"</code> e <code>aria-selected</code>. O JavaScript que troca as abas fica com você.</p>
+      </div>
+
+      <div class="bloco" id="campo" data-grupo="Componentes" data-titulo="Campo de texto">
+        <h3>Campo de texto</h3>
+        <p>Rótulo em cima, campo e texto de ajuda. Serve para <code>input</code>, <code>select</code> e <code>textarea</code>.</p>
+        <div class="exemplo exemplo--grade">
+          <div class="pds-campo">
+            <label class="pds-rotulo" for="ex-nome">Nome</label>
+            <input class="pds-entrada" id="ex-nome" placeholder="Seu nome">
+            <span class="pds-ajuda">Como você quer ser chamada.</span>
+          </div>
+          <div class="pds-campo pds-campo--erro">
+            <label class="pds-rotulo" for="ex-email">E-mail</label>
+            <input class="pds-entrada" id="ex-email" value="alice@" aria-invalid="true" aria-describedby="ex-email-erro">
+            <span class="pds-ajuda" id="ex-email-erro">Falta o domínio do e-mail.</span>
+          </div>
+          <div class="pds-campo">
+            <label class="pds-rotulo" for="ex-assunto">Assunto</label>
+            <select class="pds-entrada" id="ex-assunto">
+              <option>Oportunidade de trabalho</option>
+              <option>Freela</option>
+            </select>
+          </div>
+          <div class="pds-campo">
+            <label class="pds-rotulo" for="ex-msg">Mensagem</label>
+            <textarea class="pds-entrada" id="ex-msg" placeholder="Escreva aqui"></textarea>
+          </div>
+        </div>
+        <dl class="uso"><div><dt>Use quando</dt><dd>Precisar de texto livre, ou de uma escolha numa lista longa (select).</dd></div><div><dt>Evite quando</dt><dd>Houver 2 ou 3 opções: use radio, que mostra tudo de uma vez.</dd></div></dl>
+        <p class="a11y"><strong>Acessibilidade:</strong> todo campo tem <code>&lt;label for&gt;</code>. No erro, use <code>aria-invalid</code> e ligue a mensagem com <code>aria-describedby</code>.</p>
+      </div>
+
+      <div class="bloco" id="opcoes" data-grupo="Componentes" data-titulo="Opções">
+        <h3>Opções</h3>
+        <p>Checkbox, radio e interruptor nativos, na cor de destaque.</p>
+        <div class="exemplo exemplo--coluna">
+          <label class="pds-opcao"><input type="checkbox" checked> Quero receber resposta</label>
+          <label class="pds-opcao"><input type="radio" name="ex-contato" checked> Por e-mail</label>
+          <label class="pds-opcao"><input type="radio" name="ex-contato"> Pelo LinkedIn</label>
+          <label class="pds-opcao"><input class="pds-chave" type="checkbox" role="switch" checked> Tema automático</label>
+        </div>
+        <dl class="uso"><div><dt>Use quando</dt><dd>Checkbox para marcar itens; radio para escolher um; interruptor para algo que vale na hora.</dd></div><div><dt>Evite quando</dt><dd>O interruptor depender de um botão "Salvar": aí é checkbox.</dd></div></dl>
+      </div>
+
+      <div class="bloco" id="alerta" data-grupo="Componentes" data-titulo="Alerta">
+        <h3>Alerta</h3>
+        <p>Mensagem com barra lateral e fundo tingido. Sem modificador, é informação.</p>
+        <div class="exemplo exemplo--grade">
+          <div class="pds-alerta pds-alerta--sucesso" role="status"><strong class="pds-alerta__titulo">Mensagem enviada</strong><p>Respondo em até dois dias úteis.</p></div>
+          <div class="pds-alerta pds-alerta--aviso" role="status"><strong class="pds-alerta__titulo">Em manutenção</strong><p>Alguns projetos podem ficar fora do ar hoje.</p></div>
+          <div class="pds-alerta pds-alerta--erro" role="alert"><strong class="pds-alerta__titulo">Não deu certo</strong><p>Confira o e-mail e tente de novo.</p></div>
+          <div class="pds-alerta" role="status"><strong class="pds-alerta__titulo">Dica</strong><p>Aperte <kbd>/</kbd> para filtrar o menu.</p></div>
+        </div>
+        <dl class="uso"><div><dt>Use quando</dt><dd>Algo aconteceu ou precisa de atenção agora.</dd></div><div><dt>Evite quando</dt><dd>For conteúdo fixo da página: alerta que nunca some vira ruído.</dd></div></dl>
+        <p class="a11y"><strong>Acessibilidade:</strong> <code>role="status"</code> para avisos, <code>role="alert"</code> só para erro urgente.</p>
+      </div>
+
+      <div class="bloco" id="status" data-grupo="Componentes" data-titulo="Status">
+        <h3>Status</h3>
+        <p>Bolinha e texto para o estado de um item.</p>
+        <div class="exemplo">
+          <span class="pds-status pds-status--sucesso">No ar</span>
+          <span class="pds-status pds-status--aviso">Em andamento</span>
+          <span class="pds-status pds-status--erro">Fora do ar</span>
+          <span class="pds-status pds-status--info">Planejado</span>
+          <span class="pds-status">Arquivado</span>
+        </div>
+        <dl class="uso"><div><dt>Use quando</dt><dd>Mostrar o estado de projetos, pedidos ou tarefas numa lista.</dd></div><div><dt>Evite quando</dt><dd>For enfeite: cor de status só significa estado.</dd></div></dl>
+        <p class="a11y"><strong>Acessibilidade:</strong> a cor nunca vem sozinha. O texto diz o estado.</p>
+      </div>
+
+      <div class="bloco" id="carregando" data-grupo="Componentes" data-titulo="Carregando">
+        <h3>Carregando</h3>
+        <p>Barra de progresso, girador e blocos no lugar do conteúdo.</p>
+        <div class="exemplo exemplo--grade">
+          <div class="pds-campo">
+            <label class="pds-rotulo" for="ex-prog">Enviando: 65%</label>
+            <progress class="pds-progresso" id="ex-prog" value="65" max="100">65%</progress>
+          </div>
+          <span class="pds-carregando" role="status"><span class="pds-apenas-leitor">Carregando</span></span>
+          <div class="pds-campo" aria-hidden="true">
+            <span class="pds-esqueleto" style="width: 60%"></span>
+            <span class="pds-esqueleto"></span>
+          </div>
+        </div>
+        <dl class="uso"><div><dt>Use quando</dt><dd>Progresso se souber quanto falta; girador se for rápido; blocos se a forma do conteúdo for conhecida.</dd></div><div><dt>Evite quando</dt><dd>Carregar em menos de meio segundo: o girador só pisca.</dd></div></dl>
+      </div>
+
+      <div class="bloco" id="vazio" data-grupo="Componentes" data-titulo="Estado vazio">
+        <h3>Estado vazio</h3>
+        <p>O que aparece quando ainda não há nada, com o próximo passo.</p>
+        <div class="exemplo exemplo--coluna">
+          <div class="pds-vazio">
+            <span class="pds-barras" aria-hidden="true"></span>
+            <strong>Nenhum projeto ainda</strong>
+            <span>Quando você criar um, ele aparece aqui.</span>
+            <button class="pds-botao pds-botao--pequeno" type="button">Novo projeto</button>
+          </div>
+        </div>
+        <dl class="uso"><div><dt>Use quando</dt><dd>Uma lista ou busca vier vazia.</dd></div><div><dt>Evite quando</dt><dd>For erro: aí é alerta de erro.</dd></div></dl>
+      </div>
+
+      <div class="bloco" id="cartao" data-grupo="Componentes" data-titulo="Cartão">
+        <h3>Cartão</h3>
+        <p>Sem borda e sem sombra. No hover ganha fundo e o título fica na cor de destaque.</p>
+        <div class="exemplo exemplo--coluna">
+          <a class="pds-cartao" href="#cartao">
+            <h3 class="pds-cartao__titulo">Encurtador de links</h3>
+            <p class="pds-texto-suave">API em .NET com painel em React para criar e acompanhar links curtos.</p>
+            <span class="pds-etiqueta pds-etiqueta--coral">React</span>
+            <span class="pds-etiqueta pds-etiqueta--magenta">C#/.NET</span>
+          </a>
+        </div>
+        <dl class="uso"><div><dt>Use quando</dt><dd>Uma lista de itens clicáveis: projetos, experiências, posts.</dd></div><div><dt>Evite quando</dt><dd>O cartão não levar a lugar nenhum: use <code>.pds-cartao--fixo</code> ou só texto.</dd></div></dl>
+      </div>
+
+      <div class="bloco" id="etiqueta" data-grupo="Componentes" data-titulo="Etiqueta">
+        <h3>Etiqueta</h3>
+        <p>Tecnologias e categorias. Alterne as quatro cores, como as barras da capa.</p>
+        <div class="exemplo">
+          <span class="pds-etiqueta pds-etiqueta--coral">React</span>
+          <span class="pds-etiqueta pds-etiqueta--roxo">TypeScript</span>
+          <span class="pds-etiqueta pds-etiqueta--magenta">C#/.NET</span>
+          <span class="pds-etiqueta pds-etiqueta--pessego">SQL Server</span>
+        </div>
+        <dl class="uso"><div><dt>Use quando</dt><dd>Rotular itens com palavras curtas.</dd></div><div><dt>Evite quando</dt><dd>For clicável ou mostrar estado: use botão ou status.</dd></div></dl>
+      </div>
+
+      <div class="bloco" id="tabela" data-grupo="Componentes" data-titulo="Tabela">
+        <h3>Tabela</h3>
+        <p>Sem grade, com uma linha entre os itens. Rola para o lado em telas estreitas.</p>
+        <div class="exemplo exemplo--coluna">
+          <div class="pds-tabela-rolagem">
+            <table class="pds-tabela">
+              <thead><tr><th>Projeto</th><th>Stack</th><th>Atualizado</th></tr></thead>
+              <tbody>
+                <tr><td>Portfólio</td><td>React, TypeScript</td><td>dez 2026</td></tr>
+                <tr><td>API de pedidos</td><td>C#/.NET, SQL Server</td><td>nov 2026</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <dl class="uso"><div><dt>Use quando</dt><dd>Comparar vários itens pelas mesmas colunas.</dd></div><div><dt>Evite quando</dt><dd>Houver uma coluna só: é uma lista.</dd></div></dl>
+      </div>
+
+      <div class="bloco" id="codigo-kbd" data-grupo="Componentes" data-titulo="Código e teclas">
+        <h3>Código e teclas</h3>
+        <p>Bloco para trechos de código e <code>&lt;kbd&gt;</code> para atalhos.</p>
+        <div class="exemplo exemplo--coluna">
+          <pre class="pds-bloco-codigo"><code>npm run dev</code></pre>
+          <p>Aperte <kbd>Ctrl</kbd> + <kbd>K</kbd> para buscar.</p>
+        </div>
+        <dl class="uso"><div><dt>Use quando</dt><dd>Mostrar comandos ou código que a pessoa vai copiar.</dd></div><div><dt>Evite quando</dt><dd>For só destacar uma palavra: use negrito.</dd></div></dl>
+      </div>
+
+      <div class="bloco" id="avatar" data-grupo="Componentes" data-titulo="Avatar">
+        <h3>Avatar</h3>
+        <p>Círculo com iniciais ou foto. O fundo é tingido, nunca branco.</p>
+        <div class="exemplo">
+          <span class="pds-avatar" aria-hidden="true">AO</span>
+          <div>
+            <strong>Alice Oliveira</strong><br>
+            <span class="pds-texto-suave">Desenvolvedora full stack</span>
+          </div>
+        </div>
+        <dl class="uso"><div><dt>Use quando</dt><dd>Identificar uma pessoa ao lado do nome.</dd></div><div><dt>Evite quando</dt><dd>Não houver nome junto: o avatar sozinho não diz quem é.</dd></div></dl>
+      </div>
+
+      <div class="bloco" id="dialogo" data-grupo="Componentes" data-titulo="Diálogo">
+        <h3>Diálogo</h3>
+        <p>O <code>&lt;dialog&gt;</code> nativo, aberto com <code>showModal()</code>. Já prende o foco e fecha com <kbd>Esc</kbd>.</p>
+        <div class="exemplo">
+          <button class="pds-botao pds-botao--contorno" type="button" onclick="this.nextElementSibling.showModal()">Excluir projeto</button>
+          <dialog class="pds-dialogo" aria-labelledby="ex-dialogo-titulo">
+            <h2 id="ex-dialogo-titulo">Excluir projeto?</h2>
+            <p class="pds-texto-suave">Isso remove o projeto e o histórico dele. Não dá para desfazer.</p>
+            <form class="pds-dialogo__acoes" method="dialog">
+              <button class="pds-botao pds-botao--contorno" value="cancelar">Cancelar</button>
+              <button class="pds-botao" value="ok">Excluir</button>
+            </form>
+          </dialog>
+        </div>
+        <dl class="uso"><div><dt>Use quando</dt><dd>Confirmar algo que não dá para desfazer.</dd></div><div><dt>Evite quando</dt><dd>For só uma informação: diálogo interrompe a pessoa.</dd></div></dl>
+      </div>
+
+      <div class="bloco" id="dica" data-grupo="Componentes" data-titulo="Dica">
+        <h3>Dica</h3>
+        <p>Texto curto que aparece no hover e no foco.</p>
+        <div class="exemplo">
+          <button class="pds-botao pds-botao--contorno pds-botao--pequeno" type="button" data-pds-dica="Copia o link do projeto" aria-label="Copiar link do projeto">Copiar link</button>
+        </div>
+        <dl class="uso"><div><dt>Use quando</dt><dd>Explicar um ícone ou um botão curto.</dd></div><div><dt>Evite quando</dt><dd>A informação for importante: no celular não existe hover.</dd></div></dl>
+        <p class="a11y"><strong>Acessibilidade:</strong> repita o texto em <code>aria-label</code>; a dica em si é só visual.</p>
+      </div>
+    </section>
+
+    <footer class="rodape">
+      Feito por Alice Oliveira, a partir da capa do LinkedIn. <a class="pds-link" href="https://aliceoq.github.io">Ver o portfólio</a>
+    </footer>
+  </main>
+</div>
+
+<div class="aviso-copia" id="aviso-copia" role="status" aria-live="polite"></div>
+
+<script>
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const raiz = document.documentElement;
+  const menu = $("#menu");
+
+  /* ---------- Copiar ---------- */
+  const aviso = $("#aviso-copia");
+  let tempoAviso;
+  async function copiar(texto, mensagem = "Copiado") {
+    try { await navigator.clipboard.writeText(texto); }
+    catch { mensagem = "Não deu para copiar aqui"; }
+    aviso.textContent = mensagem;
+    aviso.classList.add("visivel");
+    clearTimeout(tempoAviso);
+    tempoAviso = setTimeout(() => aviso.classList.remove("visivel"), 1600);
+  }
+
+  /* ---------- Abas ---------- */
+  function ligarAbas(lista, aoTrocar) {
+    const abas = $$(".pds-aba", lista);
+    abas.forEach((aba, i) => aba.addEventListener("click", () => {
+      abas.forEach(a => a.setAttribute("aria-selected", a === aba));
+      aoTrocar?.(i);
+    }));
+  }
+
+  /* ---------- Exemplo + Código: o código é lido do próprio exemplo ---------- */
+  function codigoDo(exemplo) {
+    const linhas = exemplo.innerHTML.replace(/=""/g, "").split("\n");
+    while (linhas.length && !linhas[0].trim()) linhas.shift();
+    while (linhas.length && !linhas.at(-1).trim()) linhas.pop();
+    const recuo = Math.min(...linhas.filter(l => l.trim()).map(l => l.match(/^ */)[0].length));
+    return linhas.map(l => l.slice(recuo)).join("\n");
+  }
+
+  $$(".bloco .exemplo").forEach(exemplo => {
+    const codigo = codigoDo(exemplo);
+    const caixa = document.createElement("div");
+    caixa.className = "caixa";
+    caixa.innerHTML = `
+      <div class="caixa__barra">
+        <div class="pds-abas" role="tablist" aria-label="Exemplo ou código">
+          <button class="pds-aba" role="tab" type="button" aria-selected="true">Exemplo</button>
+          <button class="pds-aba" role="tab" type="button" aria-selected="false">Código</button>
+        </div>
+        <button class="pds-botao pds-botao--contorno pds-botao--pequeno" type="button">Copiar</button>
+      </div>
+      <pre class="pds-bloco-codigo" hidden><code></code></pre>`;
+    exemplo.replaceWith(caixa);
+    const pre = $("pre", caixa);
+    $("code", pre).textContent = codigo;
+    caixa.insertBefore(exemplo, pre);
+    ligarAbas($(".caixa__barra .pds-abas", caixa), i => { exemplo.hidden = i === 1; pre.hidden = i === 0; });
+    $(".caixa__barra > .pds-botao", caixa).addEventListener("click", () => copiar(codigo, "Código copiado"));
+    $$(".pds-abas", exemplo).forEach(l => ligarAbas(l)); // as abas de demonstração também trocam
+  });
+
+  /* ---------- Começar ---------- */
+  const passos = $(".passos");
+  const paineis = $$(".painel", passos);
+  ligarAbas($(".pds-abas", passos), i => paineis.forEach((p, j) => p.hidden = i !== j));
+  $("[data-copiar-painel]").addEventListener("click", () => copiar(paineis.find(p => !p.hidden).textContent));
+
+  /* ---------- IA ---------- */
+  $("#copiar-ia").addEventListener("click", async () => {
+    try {
+      const resposta = await fetch("DESIGN.md");
+      if (!resposta.ok) throw new Error();
+      const md = await resposta.text();
+      copiar("Use o design system Pôr do sol neste projeto. Siga estas regras:\n\n" + md, "Regras copiadas. Cole no prompt.");
+    } catch {
+      aviso.textContent = "Abra a página por um servidor para copiar o DESIGN.md";
+      aviso.classList.add("visivel");
+      setTimeout(() => aviso.classList.remove("visivel"), 2500);
+    }
+  });
+
+  /* ---------- Cores (com contraste calculado no tema atual) ---------- */
+  const lum = hex => {
+    const c = hex.slice(1).match(/../g).map(x => parseInt(x, 16) / 255)
+      .map(v => v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  };
+  const contraste = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+  const grupos = {
+    "cores-tema": [["fundo", "Fundo"], ["superficie", "Superfície"], ["borda", "Borda"], ["borda-campo", "Contorno de campo"],
+                   ["texto", "Texto"], ["texto-suave", "Texto suave"], ["destaque", "Destaque"], ["sobre-destaque", "Texto no destaque"]],
+    "cores-status": [["sucesso", "Sucesso"], ["aviso", "Aviso"], ["erro", "Erro"], ["info", "Info"]],
+    "cores-paleta": [["pessego", "Pêssego"], ["salmao", "Salmão"], ["rosa", "Rosa"], ["lilas", "Lilás"], ["coral", "Coral"], ["roxo", "Roxo"], ["amarelo", "Amarelo"], ["magenta", "Magenta"]],
+  };
+  function desenharCores() {
+    const estilo = getComputedStyle(raiz);
+    const valor = n => estilo.getPropertyValue("--pds-" + n).trim().toUpperCase();
+    const fundo = valor("fundo");
+    for (const [id, nomes] of Object.entries(grupos)) {
+      $("#" + id).innerHTML = nomes.map(([n, nome]) => {
+        const hex = valor(n);
+        let nota = "";
+        if (/^#[0-9A-F]{6}$/.test(hex) && !["fundo", "superficie", "borda"].includes(n)) {
+          const r = contraste(hex, n === "sobre-destaque" ? valor("destaque") : fundo);
+          const minimo = n === "borda-campo" ? 3 : 4.5;
+          nota = ` · ${r.toFixed(1).replace(".", ",")}:1${id !== "cores-paleta" && r >= minimo ? " ✓" : ""}`;
+        }
+        return `<button class="amostra" type="button" data-var="var(--pds-${n})" title="Copiar var(--pds-${n})">
+          <span class="amostra__cor" style="background:var(--pds-${n})"></span>
+          <span class="amostra__nome">${nome}</span>
+          <span class="amostra__info"><code>--pds-${n}</code><br>${hex}${nota}</span></button>`;
+      }).join("");
+    }
+  }
+  document.addEventListener("click", e => {
+    const a = e.target.closest(".amostra");
+    if (a) copiar(a.dataset.var, a.dataset.var + " copiado");
+  });
+
+  /* ---------- Espaços ---------- */
+  $("#espacos-lista").innerHTML = [1, 2, 3, 4, 5, 6, 7, 8].map(n => {
+    const v = getComputedStyle(raiz).getPropertyValue(`--pds-esp-${n}`).trim();
+    return `<div class="espaco"><span><code>--pds-esp-${n}</code> ${v}</span><i style="width:var(--pds-esp-${n})"></i></div>`;
+  }).join("");
+
+  /* ---------- Tema ---------- */
+  $("#tema").addEventListener("click", () => {
+    const atual = raiz.dataset.tema || (matchMedia("(prefers-color-scheme: light)").matches ? "claro" : "escuro");
+    raiz.dataset.tema = atual === "claro" ? "escuro" : "claro";
+  });
+  // redesenha os valores sempre que o tema mudar, venha a mudança de onde vier
+  new MutationObserver(desenharCores).observe(raiz, { attributes: true, attributeFilter: ["data-tema"] });
+  matchMedia("(prefers-color-scheme: light)").addEventListener("change", desenharCores);
+  desenharCores();
+
+  /* ---------- Menu: índice, filtro e seção atual ---------- */
+  const secoes = $$("[data-titulo]");
+  const porGrupo = {};
+  secoes.forEach(s => (porGrupo[s.dataset.grupo] ??= []).push(s));
+  $("#indice").innerHTML = Object.entries(porGrupo).map(([g, itens]) =>
+    `<h2>${g}</h2><ul>${itens.map(s => `<li><a class="pds-nav__link" href="#${s.id}">${s.dataset.titulo}</a></li>`).join("")}</ul>`).join("");
+  const links = $$("#indice a");
+
+  const semAcento = t => t.toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "");
+  const filtro = $("#filtro");
+  filtro.addEventListener("input", () => {
+    const t = semAcento(filtro.value.trim());
+    let algum = false;
+    links.forEach(a => { const ok = semAcento(a.textContent).includes(t); a.parentElement.hidden = !ok; algum ||= ok; });
+    $$("#indice h2").forEach(h => h.hidden = ![...h.nextElementSibling.children].some(li => !li.hidden));
+    $("#menu-vazio").style.display = algum ? "none" : "block";
+  });
+  filtro.addEventListener("keydown", e => {
+    if (e.key === "Enter") { const a = links.find(l => !l.parentElement.hidden); if (a) { a.click(); filtro.blur(); } }
+    if (e.key === "Escape") { filtro.value = ""; filtro.dispatchEvent(new Event("input")); filtro.blur(); }
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "/" && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) {
+      e.preventDefault(); menu.open = true; filtro.focus();
+    }
+  });
+
+  const visiveis = new Set();
+  const observador = new IntersectionObserver(entradas => {
+    entradas.forEach(en => en.isIntersecting ? visiveis.add(en.target) : visiveis.delete(en.target));
+    const atual = secoes.find(s => visiveis.has(s));
+    if (!atual) return;
+    links.forEach(a => a.hash === "#" + atual.id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+  }, { rootMargin: "-15% 0px -70% 0px" });
+  secoes.forEach(s => observador.observe(s));
+
+  /* No desktop o menu fica sempre aberto; no celular, recolhido e fecha ao escolher */
+  const largo = matchMedia("(min-width: 861px)");
+  const ajustarMenu = () => { menu.open = largo.matches; };
+  largo.addEventListener("change", ajustarMenu);
+  ajustarMenu();
+  links.forEach(a => a.addEventListener("click", () => { if (!largo.matches) menu.open = false; }));
+</script>
+</body>
+</html>

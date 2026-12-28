@@ -1,0 +1,36 @@
+/* Design system "Pôr do sol" para projetos com Tailwind v4.
+   Use no lugar do seu CSS principal:  @import "./tailwind.css";
+   As classes seguem os tokens, então trocam sozinhas entre claro e escuro:
+   bg-fundo, bg-superficie, text-texto, text-texto-suave, text-destaque, border-borda, rounded-pds…  */
+
+@import "./por-do-sol.css";
+@import "tailwindcss";
+
+@theme inline {
+  --color-fundo: var(--pds-fundo);
+  --color-superficie: var(--pds-superficie);
+  --color-borda: var(--pds-borda);
+  --color-texto: var(--pds-texto);
+  --color-texto-suave: var(--pds-texto-suave);
+  --color-destaque: var(--pds-destaque);
+  --color-sobre-destaque: var(--pds-sobre-destaque);
+  --color-borda-campo: var(--pds-borda-campo);
+  --color-sucesso: var(--pds-sucesso);
+  --color-aviso: var(--pds-aviso);
+  --color-erro: var(--pds-erro);
+  --color-info: var(--pds-info);
+
+  /* paleta crua da capa: só decoração */
+  --color-pessego: var(--pds-pessego);
+  --color-salmao: var(--pds-salmao);
+  --color-rosa: var(--pds-rosa);
+  --color-lilas: var(--pds-lilas);
+  --color-coral: var(--pds-coral);
+  --color-roxo: var(--pds-roxo);
+  --color-amarelo: var(--pds-amarelo);
+  --color-magenta: var(--pds-magenta);
+
+  --font-sans: var(--pds-fonte);
+  --font-mono: var(--pds-fonte-mono);
+  --radius-pds: var(--pds-raio);
+}

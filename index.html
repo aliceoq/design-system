@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Design system Pôr do sol</title>
+  <title>Design System</title>
   <meta name="description" content="Design system em CSS puro de Alice Oliveira: componentes simples, com aquarela onde você quiser.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,6 +14,7 @@
   <meta name="theme-color" content="#150E20">
   <link rel="stylesheet" href="por-do-sol.css">
   <link rel="stylesheet" href="estampa-codigo.css">
+  <link rel="stylesheet" href="estampa-simbolos.css">
   <link rel="stylesheet" href="estampa-janelas.css">
   <link rel="stylesheet" href="estampa-ramos.css">
   <link rel="stylesheet" href="estampa-leques.css">
@@ -246,7 +247,7 @@
         <div class="pds-fila"><i data-pintura="fundo"></i><i data-pintura="fundo"></i><i></i><i data-pintura="fundo"></i><i data-pintura="fundo"></i><i></i></div>
       </div>
       <div class="escolha" role="group" aria-label="Estampa desta página"><span>Estampa</span>
-        <button class="bola" type="button" data-estampa="codigo" aria-label="Código" title="Código"></button><button class="bola" type="button" data-estampa="janelas" aria-label="Janelas" title="Janelas"></button><button class="bola" type="button" data-estampa="ramos" aria-label="Ramos" title="Ramos"></button><button class="bola" type="button" data-estampa="leques" aria-label="Leques" title="Leques"></button><button class="bola" type="button" data-estampa="estrelas" aria-label="Estrelas" title="Estrelas"></button><button class="bola" type="button" data-estampa="listras" aria-label="Listras" title="Listras"></button><button class="bola" type="button" data-estampa="retalhos" aria-label="Retalhos" title="Retalhos"></button><button class="bola" type="button" data-estampa="xadrez" aria-label="Xadrez" title="Xadrez"></button><button class="bola" type="button" data-estampa="jardim" aria-label="Jardim" title="Jardim"></button><button class="bola" type="button" data-estampa="arcos" aria-label="Arcos" title="Arcos"></button><button class="bola" type="button" data-estampa="folhas" aria-label="Folhas" title="Folhas"></button><button class="bola" type="button" data-estampa="ondas" aria-label="Ondas" title="Ondas"></button><button class="bola" type="button" data-estampa="bolhas" aria-label="Bolhas" title="Bolhas"></button><button class="bola" type="button" data-estampa="azulejo" aria-label="Azulejo" title="Azulejo"></button>
+        <button class="bola" type="button" data-estampa="codigo" aria-label="Código" title="Código"></button><button class="bola" type="button" data-estampa="simbolos" aria-label="Símbolos" title="Símbolos"></button><button class="bola" type="button" data-estampa="janelas" aria-label="Janelas" title="Janelas"></button><button class="bola" type="button" data-estampa="ramos" aria-label="Ramos" title="Ramos"></button><button class="bola" type="button" data-estampa="leques" aria-label="Leques" title="Leques"></button><button class="bola" type="button" data-estampa="estrelas" aria-label="Estrelas" title="Estrelas"></button><button class="bola" type="button" data-estampa="listras" aria-label="Listras" title="Listras"></button><button class="bola" type="button" data-estampa="retalhos" aria-label="Retalhos" title="Retalhos"></button><button class="bola" type="button" data-estampa="xadrez" aria-label="Xadrez" title="Xadrez"></button><button class="bola" type="button" data-estampa="jardim" aria-label="Jardim" title="Jardim"></button><button class="bola" type="button" data-estampa="arcos" aria-label="Arcos" title="Arcos"></button><button class="bola" type="button" data-estampa="folhas" aria-label="Folhas" title="Folhas"></button><button class="bola" type="button" data-estampa="ondas" aria-label="Ondas" title="Ondas"></button><button class="bola" type="button" data-estampa="bolhas" aria-label="Bolhas" title="Bolhas"></button><button class="bola" type="button" data-estampa="azulejo" aria-label="Azulejo" title="Azulejo"></button>
       </div>
       <div class="escolha" role="group" aria-label="Cor do botão desta página"><span>Botão</span>
         <button class="bola" type="button" data-acao="pessego" aria-label="Pêssego" title="Pêssego"></button><button class="bola" type="button" data-acao="rosa" aria-label="Rosa" title="Rosa"></button><button class="bola" type="button" data-acao="lilas" aria-label="Lilás" title="Lilás"></button><button class="bola" type="button" data-acao="amarelo" aria-label="Amarelo" title="Amarelo"></button>
@@ -340,7 +341,7 @@ document.documentElement.dataset.tema = "claro";</code></pre>
       <ul class="pds-lista" style="margin-top:1rem">
         <li><div><b>Simples por padrão</b><span class="pds-texto-suave">A peça funciona sem pintura nenhuma.</span></div></li>
         <li><div><b>Um atributo personaliza</b><span class="pds-texto-suave"><code>data-pintura</code> é igual em todo componente.</span></div></li>
-        <li><div><b>Uma paleta só</b><span class="pds-texto-suave">As 14 estampas usam as mesmas cores.</span></div></li>
+        <li><div><b>Uma paleta só</b><span class="pds-texto-suave">As 15 estampas usam as mesmas cores.</span></div></li>
         <li><div><b>Bem arredondado</b><span class="pds-texto-suave">Botão em pílula, caixa de canto largo, contorno claro.</span></div></li>
         <li><div><b>Movimento pequeno</b><span class="pds-texto-suave">Só quando a pessoa faz alguma coisa. Sem som.</span></div></li>
       </ul>
@@ -507,7 +508,7 @@ document.documentElement.dataset.tema = "claro";</code></pre>
       <h2>Estampas</h2>
       <p class="pds-texto-suave">Clique para vestir esta página. No projeto, importe <code>estampa-nome.css</code> e copie as imagens dela, da pasta <code>estampas/</code>.</p>
       <div class="panos">
-        <button class="pano" type="button" data-estampa="codigo"><span></span>Código</button><button class="pano" type="button" data-estampa="janelas"><span></span>Janelas</button><button class="pano" type="button" data-estampa="ramos"><span></span>Ramos</button><button class="pano" type="button" data-estampa="leques"><span></span>Leques</button><button class="pano" type="button" data-estampa="estrelas"><span></span>Estrelas</button><button class="pano" type="button" data-estampa="listras"><span></span>Listras</button><button class="pano" type="button" data-estampa="retalhos"><span></span>Retalhos</button><button class="pano" type="button" data-estampa="xadrez"><span></span>Xadrez</button><button class="pano" type="button" data-estampa="jardim"><span></span>Jardim</button><button class="pano" type="button" data-estampa="arcos"><span></span>Arcos</button><button class="pano" type="button" data-estampa="folhas"><span></span>Folhas</button><button class="pano" type="button" data-estampa="ondas"><span></span>Ondas</button><button class="pano" type="button" data-estampa="bolhas"><span></span>Bolhas</button><button class="pano" type="button" data-estampa="azulejo"><span></span>Azulejo</button>
+        <button class="pano" type="button" data-estampa="codigo"><span></span>Código</button><button class="pano" type="button" data-estampa="simbolos"><span></span>Símbolos</button><button class="pano" type="button" data-estampa="janelas"><span></span>Janelas</button><button class="pano" type="button" data-estampa="ramos"><span></span>Ramos</button><button class="pano" type="button" data-estampa="leques"><span></span>Leques</button><button class="pano" type="button" data-estampa="estrelas"><span></span>Estrelas</button><button class="pano" type="button" data-estampa="listras"><span></span>Listras</button><button class="pano" type="button" data-estampa="retalhos"><span></span>Retalhos</button><button class="pano" type="button" data-estampa="xadrez"><span></span>Xadrez</button><button class="pano" type="button" data-estampa="jardim"><span></span>Jardim</button><button class="pano" type="button" data-estampa="arcos"><span></span>Arcos</button><button class="pano" type="button" data-estampa="folhas"><span></span>Folhas</button><button class="pano" type="button" data-estampa="ondas"><span></span>Ondas</button><button class="pano" type="button" data-estampa="bolhas"><span></span>Bolhas</button><button class="pano" type="button" data-estampa="azulejo"><span></span>Azulejo</button>
       </div>
       <div class="bloco">
         <h3>Duas versões de cada uma</h3>

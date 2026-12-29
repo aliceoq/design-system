@@ -1,0 +1,14 @@
+/* Estampa "simbolos" do Pôr do sol. Deixe na mesma pasta do por-do-sol.css, com as imagens em estampas/simbolos*.webp. */
+:where(:root), [data-estampa="simbolos"] {
+  --pds-estampa-tam: 340px;
+  --pds-dia: url("estampas/simbolos.webp");
+  --pds-dia-canto: url("estampas/simbolos-canto.webp");
+  --pds-dia-mini: url("estampas/simbolos-mini.webp");
+  --pds-dia-topo: url("estampas/simbolos-topo.webp");
+  --pds-dia-base: url("estampas/simbolos-base.webp");
+  --pds-noite: url("estampas/simbolos-noite.webp");
+  --pds-noite-canto: url("estampas/simbolos-canto-noite.webp");
+  --pds-noite-mini: url("estampas/simbolos-mini-noite.webp");
+  --pds-noite-topo: url("estampas/simbolos-topo-noite.webp");
+  --pds-noite-base: url("estampas/simbolos-base-noite.webp");
+}

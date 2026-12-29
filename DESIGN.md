@@ -16,7 +16,7 @@ Só estas quatro coisas mudam de um projeto para o outro. Tudo vai no `<html>`:
 
 | Escolha | Como | Opções |
 |---|---|---|
-| Estampa | importar **um** `estampa-<nome>.css` | `codigo`, `janelas`, `ramos`, `leques`, `estrelas`, `listras`, `retalhos`, `xadrez`, `jardim`, `arcos`, `folhas`, `ondas`, `bolhas`, `azulejo` |
+| Estampa | importar **um** `estampa-<nome>.css` | `codigo` (linhas de código como barras), `simbolos` (`{ }`, `</>`, `#`, `=>`), `janelas`, `ramos`, `leques`, `estrelas`, `listras`, `retalhos`, `xadrez`, `jardim`, `arcos`, `folhas`, `ondas`, `bolhas`, `azulejo` |
 | Cor do botão | `data-acao` | `pessego` (padrão), `rosa`, `lilas`, `amarelo` |
 | Fundo da página | `data-fundo` | sem o atributo é liso; `suave`, `canto`, `descida`, `estampado` |
 | Peças pintadas | `data-pintura` em uma ou duas peças por tela | veja abaixo |

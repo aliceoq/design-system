@@ -1,7 +1,7 @@
 # Pôr do sol · design system
 
 Design system em CSS puro: componentes simples, com aquarela onde você quiser. Cada projeto escolhe uma
-das 14 estampas e uma cor de botão, e o resto é igual em todos. Funciona em HTML, React e Tailwind v4, com
+das 15 estampas e uma cor de botão, e o resto é igual em todos. Funciona em HTML, React e Tailwind v4, com
 tema claro e escuro.
 
 **Documentação e guia de estilo:** https://aliceoq.github.io/design-system/
@@ -34,7 +34,7 @@ Para pedir uma estampa nova, use o prompt pronto do [`DESIGN.md`](DESIGN.md#pedi
 ## Arquivos
 
 - `por-do-sol.css`: tokens, base, componentes e pintura
-- `estampa-<nome>.css` e `estampas/`: as 14 estampas, em versão clara e escura
+- `estampa-<nome>.css` e `estampas/`: as 15 estampas, em versão clara e escura
 - `por-do-sol.js`: as estrelinhas de quando algo dá certo (opcional)
 - `tailwind.css`: mapeamento para Tailwind v4
 - `assets/`: as barras de código da versão anterior

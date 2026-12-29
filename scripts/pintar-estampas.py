@@ -162,7 +162,7 @@ def poli(pts):
     return t
 _m=lambda ls:[[(-x,y) for x,y in l] for l in ls]
 _ch=curva((.18,-.5),(-.12,-.52),(.12,-.06),(-.16,0))+curva((-.16,0),(.12,.06),(-.12,.52),(.18,.5));_pa=curva((.14,-.5),(-.16,-.25),(-.16,.25),(.14,.5));_mn=[(.16,-.3),(-.2,0),(.16,.3)]
-SIMB={'chaves':[[(x-.28,y) for x,y in _ch],[(.28-x,y) for x,y in _ch]],'tag':[[(x-.42,y) for x,y in _mn],[(.09,-.42),(-.09,.42)],[(.42-x,y) for x,y in _mn]],'seta':[[(-.42,-.12),(.1,-.12)],[(-.42,.12),(.1,.12)],[(.14,-.34),(.46,0),(.14,.34)]],
+SIMB={'abertas':[[(x-.35,y) for x,y in _ch],[(.35-x,y) for x,y in _ch]],'chaves':[[(x-.28,y) for x,y in _ch],[(.28-x,y) for x,y in _ch]],'tag':[[(x-.42,y) for x,y in _mn],[(.09,-.42),(-.09,.42)],[(.42-x,y) for x,y in _mn]],'seta':[[(-.42,-.12),(.1,-.12)],[(-.42,.12),(.1,.12)],[(.14,-.34),(.46,0),(.14,.34)]],
  'ponto':[[(0,-.2),(0,-.19)],[(.02,.16),(-.07,.38)]],'cerca':[[(-.1,-.4),(-.2,.4)],[(.2,-.4),(.1,.4)],[(-.36,-.15),(.38,-.15)],[(-.38,.15),(.36,.15)]],'paren':[[(x-.36,y) for x,y in _pa],[(.36-x,y) for x,y in _pa],[(-.13,0),(-.12,0)],[(.12,0),(.13,0)]],'mais':[[(-.26,0),(.26,0)],[(0,-.26),(0,.26)]]}
 def simbolo(s,x,y,k,T,g,a,b):s.forma(x,y,T*.62,gira(g,risco([[(p*T,q*T) for p,q in l] for l in SIMB[k]],T*.082)),a,b,f=1.05,borda=.45,limpa=3)
 def cursor(s,x,y,T,g,a,b):s.forma(x,y,T,gira(g,poli([(p*T,q*T) for p,q in[(-.32,-.5),(-.32,.36),(-.12,.18),(.02,.5),(.17,.43),(.03,.12),(.3,.1)]])),a,b,f=1.1,borda=.5,limpa=4)
@@ -208,6 +208,21 @@ def trabalho(s):
             for n,(x,y) in enumerate(pts):simbolo(s,x,y,ks[n%7],r.uniform(.17,.2),r.uniform(-.3,.3),*par[n*5%6])
             p2=espalha(s,.12,1.4,semente=2,evita=ev,meu=.04);ev+=[(x,y,.04) for x,y in p2]
             for n,(x,y) in enumerate(p2):simbolo(s,x,y,['ponto','mais'][n%2],.1,r.uniform(-.3,.3),*par[(n+1)%6])
+    elif nome=='simbolos' and not s.modo:   # fileiras alternadas: cobre tudo sem buraco, e vizinhos nunca repetem símbolo nem cor
+        s.chao('ro','li',.36);ks=['abertas','tag','seta','paren','cerca'];feitos=[]
+        for l in range(6):
+            for k in range(4):
+                x=(k+.25+.5*(l%2))/4+r.uniform(-.008,.008);y=(l+.5)/6+r.uniform(-.008,.008)
+                viz=[f for f in feitos if np.hypot(min(abs(f[0]-x),1-abs(f[0]-x)),min(abs(f[1]-y),1-abs(f[1]-y)))<.3]
+                S=min(range(5),key=lambda i:(sum(f[2]==i for f in viz),sum(f[2]==i for f in feitos),r.random()));C=min(range(6),key=lambda i:(sum(f[3]==i for f in viz),sum(f[3]==i for f in feitos),r.random()))
+                feitos.append((x,y,S,C));simbolo(s,x,y,ks[S],r.uniform(.158,.172)*(.93 if S==0 else 1),r.uniform(-.2,.2),*par[C])
+                simbolo(s,x+.125,y+r.uniform(-.012,.012),['ponto','mais'][(k+l)%2],.075,r.uniform(-.25,.25),*par[(C+3)%6])
+        s.A[:]=1   # o vão em volta de cada símbolo é papel, não buraco
+    elif nome=='simbolos':
+        pts=espalha(s,.2,1.1);ev=[(x,y,.09) for x,y in pts];ks=['tag','abertas','paren','seta','cerca']
+        for n,(x,y) in enumerate(pts):simbolo(s,x,y,ks[n%5],r.uniform(.17,.2),r.uniform(-.3,.3),*par[(n*5+2)%6])
+        p2=espalha(s,.12,1.4,semente=2,evita=ev,meu=.04)
+        for n,(x,y) in enumerate(p2):simbolo(s,x,y,['mais','ponto'][n%2],.1,r.uniform(-.3,.3),*par[(n+3)%6])
     elif nome=='janelas':
         if not s.modo:s.chao('ceu','li',.42)
         pts=espalha(s,.27 if s.modo else .235,.8);ev=[(x,y,.13) for x,y in pts]
@@ -440,6 +455,6 @@ def desenha_xadrez(s):
     else:viva=np.ones(xw.shape,bool)
     for e,a,b in((xw,'co','sa'),(yw,'ro','li')):
         d=np.abs((e*q)%1-.5);m=(d>.25)&viva;pd=np.pad(m,30,mode='wrap' if s.px else 'edge');D=edt(pd)[30:-30,30:-30];k=.7+.8*(s.n2-.5)+.3*(s.gr-.5)+.35*np.exp(-D/3.4);s.camada((slice(None),slice(None)),np.clip(D/1.7,0,1),a,b,k,s.n1,op=.72)
-NOVAS={'codigo','janelas','ramos'}
+NOVAS={'codigo','simbolos','janelas','ramos'}
 for modo in(sys.argv[2:] or MODOS):
     s=Tela(modo);(trabalho if nome in NOVAS else desenha_motivos if nome=='azulejo' or (modo and nome in('leques','arcos','jardim','ondas')) else desenha_soltas if nome in soltas else desenha_listras if nome=='listras' else desenha_xadrez if nome=='xadrez' else desenha_pecas)(s);s.salva()

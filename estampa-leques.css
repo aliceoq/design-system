@@ -1,0 +1,14 @@
+/* Estampa "leques" do Pôr do sol. Deixe na mesma pasta do por-do-sol.css, com as imagens em estampas/leques*.webp. */
+:where(:root), [data-estampa="leques"] {
+  --pds-estampa-tam: 300px;
+  --pds-dia: url("estampas/leques.webp");
+  --pds-dia-canto: url("estampas/leques-canto.webp");
+  --pds-dia-mini: url("estampas/leques-mini.webp");
+  --pds-dia-topo: url("estampas/leques-topo.webp");
+  --pds-dia-base: url("estampas/leques-base.webp");
+  --pds-noite: url("estampas/leques-noite.webp");
+  --pds-noite-canto: url("estampas/leques-canto-noite.webp");
+  --pds-noite-mini: url("estampas/leques-mini-noite.webp");
+  --pds-noite-topo: url("estampas/leques-topo-noite.webp");
+  --pds-noite-base: url("estampas/leques-base-noite.webp");
+}

@@ -1,0 +1,14 @@
+/* Estampa "estrelas" do Pôr do sol. Deixe na mesma pasta do por-do-sol.css, com as imagens em estampas/estrelas*.webp. */
+:where(:root), [data-estampa="estrelas"] {
+  --pds-estampa-tam: 340px;
+  --pds-dia: url("estampas/estrelas.webp");
+  --pds-dia-canto: url("estampas/estrelas-canto.webp");
+  --pds-dia-mini: url("estampas/estrelas-mini.webp");
+  --pds-dia-topo: url("estampas/estrelas-topo.webp");
+  --pds-dia-base: url("estampas/estrelas-base.webp");
+  --pds-noite: url("estampas/estrelas-noite.webp");
+  --pds-noite-canto: url("estampas/estrelas-canto-noite.webp");
+  --pds-noite-mini: url("estampas/estrelas-mini-noite.webp");
+  --pds-noite-topo: url("estampas/estrelas-topo-noite.webp");
+  --pds-noite-base: url("estampas/estrelas-base-noite.webp");
+}

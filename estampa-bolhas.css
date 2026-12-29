@@ -1,0 +1,14 @@
+/* Estampa "bolhas" do Pôr do sol. Deixe na mesma pasta do por-do-sol.css, com as imagens em estampas/bolhas*.webp. */
+:where(:root), [data-estampa="bolhas"] {
+  --pds-estampa-tam: 320px;
+  --pds-dia: url("estampas/bolhas.webp");
+  --pds-dia-canto: url("estampas/bolhas-canto.webp");
+  --pds-dia-mini: url("estampas/bolhas-mini.webp");
+  --pds-dia-topo: url("estampas/bolhas-topo.webp");
+  --pds-dia-base: url("estampas/bolhas-base.webp");
+  --pds-noite: url("estampas/bolhas-noite.webp");
+  --pds-noite-canto: url("estampas/bolhas-canto-noite.webp");
+  --pds-noite-mini: url("estampas/bolhas-mini-noite.webp");
+  --pds-noite-topo: url("estampas/bolhas-topo-noite.webp");
+  --pds-noite-base: url("estampas/bolhas-base-noite.webp");
+}

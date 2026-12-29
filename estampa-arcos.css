@@ -1,0 +1,14 @@
+/* Estampa "arcos" do Pôr do sol. Deixe na mesma pasta do por-do-sol.css, com as imagens em estampas/arcos*.webp. */
+:where(:root), [data-estampa="arcos"] {
+  --pds-estampa-tam: 300px;
+  --pds-dia: url("estampas/arcos.webp");
+  --pds-dia-canto: url("estampas/arcos-canto.webp");
+  --pds-dia-mini: url("estampas/arcos-mini.webp");
+  --pds-dia-topo: url("estampas/arcos-topo.webp");
+  --pds-dia-base: url("estampas/arcos-base.webp");
+  --pds-noite: url("estampas/arcos-noite.webp");
+  --pds-noite-canto: url("estampas/arcos-canto-noite.webp");
+  --pds-noite-mini: url("estampas/arcos-mini-noite.webp");
+  --pds-noite-topo: url("estampas/arcos-topo-noite.webp");
+  --pds-noite-base: url("estampas/arcos-base-noite.webp");
+}

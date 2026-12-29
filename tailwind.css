@@ -4,6 +4,7 @@
    bg-fundo, bg-superficie, text-texto, text-texto-suave, text-destaque, border-borda, rounded-pds…  */
 
 @import "./por-do-sol.css";
+@import "./estampa-codigo.css"; /* troque pela estampa do projeto */
 @import "tailwindcss";
 
 @theme inline {
@@ -14,13 +15,16 @@
   --color-texto-suave: var(--pds-texto-suave);
   --color-destaque: var(--pds-destaque);
   --color-sobre-destaque: var(--pds-sobre-destaque);
+  --color-acao: var(--pds-acao);
+  --color-sobre-acao: var(--pds-sobre-acao);
+  --color-papel: var(--pds-papel);
   --color-borda-campo: var(--pds-borda-campo);
   --color-sucesso: var(--pds-sucesso);
   --color-aviso: var(--pds-aviso);
   --color-erro: var(--pds-erro);
   --color-info: var(--pds-info);
 
-  /* paleta crua da capa: só decoração */
+  /* paleta das estampas: só decoração */
   --color-pessego: var(--pds-pessego);
   --color-salmao: var(--pds-salmao);
   --color-rosa: var(--pds-rosa);
@@ -31,6 +35,8 @@
   --color-magenta: var(--pds-magenta);
 
   --font-sans: var(--pds-fonte);
+  --font-nome: var(--pds-fonte-nome);
   --font-mono: var(--pds-fonte-mono);
   --radius-pds: var(--pds-raio);
+  --radius-pilula: var(--pds-raio-pilula);
 }

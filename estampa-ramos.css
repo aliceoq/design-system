@@ -1,0 +1,14 @@
+/* Estampa "ramos" do Pôr do sol. Deixe na mesma pasta do por-do-sol.css, com as imagens em estampas/ramos*.webp. */
+:where(:root), [data-estampa="ramos"] {
+  --pds-estampa-tam: 360px;
+  --pds-dia: url("estampas/ramos.webp");
+  --pds-dia-canto: url("estampas/ramos-canto.webp");
+  --pds-dia-mini: url("estampas/ramos-mini.webp");
+  --pds-dia-topo: url("estampas/ramos-topo.webp");
+  --pds-dia-base: url("estampas/ramos-base.webp");
+  --pds-noite: url("estampas/ramos-noite.webp");
+  --pds-noite-canto: url("estampas/ramos-canto-noite.webp");
+  --pds-noite-mini: url("estampas/ramos-mini-noite.webp");
+  --pds-noite-topo: url("estampas/ramos-topo-noite.webp");
+  --pds-noite-base: url("estampas/ramos-base-noite.webp");
+}

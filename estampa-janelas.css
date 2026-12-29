@@ -1,0 +1,14 @@
+/* Estampa "janelas" do Pôr do sol. Deixe na mesma pasta do por-do-sol.css, com as imagens em estampas/janelas*.webp. */
+:where(:root), [data-estampa="janelas"] {
+  --pds-estampa-tam: 400px;
+  --pds-dia: url("estampas/janelas.webp");
+  --pds-dia-canto: url("estampas/janelas-canto.webp");
+  --pds-dia-mini: url("estampas/janelas-mini.webp");
+  --pds-dia-topo: url("estampas/janelas-topo.webp");
+  --pds-dia-base: url("estampas/janelas-base.webp");
+  --pds-noite: url("estampas/janelas-noite.webp");
+  --pds-noite-canto: url("estampas/janelas-canto-noite.webp");
+  --pds-noite-mini: url("estampas/janelas-mini-noite.webp");
+  --pds-noite-topo: url("estampas/janelas-topo-noite.webp");
+  --pds-noite-base: url("estampas/janelas-base-noite.webp");
+}

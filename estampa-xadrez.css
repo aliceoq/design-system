@@ -1,0 +1,14 @@
+/* Estampa "xadrez" do Pôr do sol. Deixe na mesma pasta do por-do-sol.css, com as imagens em estampas/xadrez*.webp. */
+:where(:root), [data-estampa="xadrez"] {
+  --pds-estampa-tam: 280px;
+  --pds-dia: url("estampas/xadrez.webp");
+  --pds-dia-canto: url("estampas/xadrez-canto.webp");
+  --pds-dia-mini: url("estampas/xadrez-mini.webp");
+  --pds-dia-topo: url("estampas/xadrez-topo.webp");
+  --pds-dia-base: url("estampas/xadrez-base.webp");
+  --pds-noite: url("estampas/xadrez-noite.webp");
+  --pds-noite-canto: url("estampas/xadrez-canto-noite.webp");
+  --pds-noite-mini: url("estampas/xadrez-mini-noite.webp");
+  --pds-noite-topo: url("estampas/xadrez-topo-noite.webp");
+  --pds-noite-base: url("estampas/xadrez-base-noite.webp");
+}

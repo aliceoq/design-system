@@ -1,0 +1,14 @@
+/* Estampa "ondas" do Pôr do sol. Deixe na mesma pasta do por-do-sol.css, com as imagens em estampas/ondas*.webp. */
+:where(:root), [data-estampa="ondas"] {
+  --pds-estampa-tam: 320px;
+  --pds-dia: url("estampas/ondas.webp");
+  --pds-dia-canto: url("estampas/ondas-canto.webp");
+  --pds-dia-mini: url("estampas/ondas-mini.webp");
+  --pds-dia-topo: url("estampas/ondas-topo.webp");
+  --pds-dia-base: url("estampas/ondas-base.webp");
+  --pds-noite: url("estampas/ondas-noite.webp");
+  --pds-noite-canto: url("estampas/ondas-canto-noite.webp");
+  --pds-noite-mini: url("estampas/ondas-mini-noite.webp");
+  --pds-noite-topo: url("estampas/ondas-topo-noite.webp");
+  --pds-noite-base: url("estampas/ondas-base-noite.webp");
+}

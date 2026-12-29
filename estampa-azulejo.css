@@ -1,0 +1,14 @@
+/* Estampa "azulejo" do Pôr do sol. Deixe na mesma pasta do por-do-sol.css, com as imagens em estampas/azulejo*.webp. */
+:where(:root), [data-estampa="azulejo"] {
+  --pds-estampa-tam: 300px;
+  --pds-dia: url("estampas/azulejo.webp");
+  --pds-dia-canto: url("estampas/azulejo-canto.webp");
+  --pds-dia-mini: url("estampas/azulejo-mini.webp");
+  --pds-dia-topo: url("estampas/azulejo-topo.webp");
+  --pds-dia-base: url("estampas/azulejo-base.webp");
+  --pds-noite: url("estampas/azulejo-noite.webp");
+  --pds-noite-canto: url("estampas/azulejo-canto-noite.webp");
+  --pds-noite-mini: url("estampas/azulejo-mini-noite.webp");
+  --pds-noite-topo: url("estampas/azulejo-topo-noite.webp");
+  --pds-noite-base: url("estampas/azulejo-base-noite.webp");
+}

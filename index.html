@@ -1,18 +1,32 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-estampa="codigo" data-acao="pessego">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Design system Pôr do sol</title>
-  <meta name="description" content="Design system minimalista em CSS puro, tirado da capa do LinkedIn de Alice Oliveira.">
+  <meta name="description" content="Design system em CSS puro de Alice Oliveira: componentes simples, com aquarela onde você quiser.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&amp;family=Bagel+Fat+One&amp;display=swap" rel="stylesheet">
   <link rel="icon" href="favicon.ico" sizes="48x48">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="theme-color" content="#150E20">
   <link rel="stylesheet" href="por-do-sol.css">
+  <link rel="stylesheet" href="estampa-codigo.css">
+  <link rel="stylesheet" href="estampa-janelas.css">
+  <link rel="stylesheet" href="estampa-ramos.css">
+  <link rel="stylesheet" href="estampa-leques.css">
+  <link rel="stylesheet" href="estampa-estrelas.css">
+  <link rel="stylesheet" href="estampa-listras.css">
+  <link rel="stylesheet" href="estampa-retalhos.css">
+  <link rel="stylesheet" href="estampa-xadrez.css">
+  <link rel="stylesheet" href="estampa-jardim.css">
+  <link rel="stylesheet" href="estampa-arcos.css">
+  <link rel="stylesheet" href="estampa-folhas.css">
+  <link rel="stylesheet" href="estampa-ondas.css">
+  <link rel="stylesheet" href="estampa-bolhas.css">
+  <link rel="stylesheet" href="estampa-azulejo.css">
   <style>
     /* Só o layout da documentação. Tudo o que é visual vem do por-do-sol.css. */
     html { scroll-behavior: smooth; scroll-padding-top: 2rem; }
@@ -22,7 +36,7 @@
     .lateral {
       position: sticky; top: 0; height: 100vh; overflow-y: auto;
       padding: 1.5rem 1.25rem 3rem;
-      border-right: 1px solid var(--pds-borda);
+      border-right: 2px solid var(--pds-borda);
     }
     .lateral__topo { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: 1.25rem; }
     .marca { color: var(--pds-texto); font-weight: 700; text-decoration: none; }
@@ -31,24 +45,26 @@
     .menu > summary { display: none; }
     .filtro { position: relative; margin-bottom: 1.25rem; }
     .filtro kbd { position: absolute; right: .6rem; top: 50%; transform: translateY(-50%); pointer-events: none; }
-    .menu h2 { margin: 1.5rem 0 .4rem; color: var(--pds-texto-suave); font-size: var(--pds-tam-pp); font-weight: 500; }
+    .menu h2 { margin: 1.5rem 0 .4rem; color: var(--pds-texto-suave); font-size: var(--pds-tam-pp); }
     .menu ul { margin: 0; padding: 0; list-style: none; }
     .menu a { display: block; padding: .3rem .6rem; margin: 0 -.6rem; border-radius: var(--pds-raio-p); font-size: var(--pds-tam-p); }
     .menu a[aria-current="true"] { color: var(--pds-destaque); background: var(--pds-superficie); }
+    .filtro .pds-entrada { padding: .5rem 1rem; font-size: var(--pds-tam-p); }
     .menu__vazio { display: none; color: var(--pds-texto-suave); font-size: var(--pds-tam-p); }
 
     /* Conteúdo */
-    .conteudo { width: 100%; max-width: 54rem; margin: 0 auto; padding: 0 3rem 8rem; }
-    .abertura { padding: 7rem 0 3rem; }
-    .abertura h1 { margin-bottom: 1rem; }
-    .abertura p { max-width: 30rem; }
-    .acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; margin-top: 1.75rem; }
+    .conteudo { width: 100%; max-width: 60rem; margin: 0 auto; padding: 0 3rem 8rem; }
+    .abertura { padding: 4.5rem 0 2rem; }
+    .abertura .pds-nome { white-space: nowrap; }
+    .abertura > p { max-width: 32rem; margin: 1.25rem 0 0; font-size: 1.15rem; }
+    .abertura .pds-blocos { margin-top: 2.5rem; }
+    .acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 1.75rem; }
 
-    .tela { position: relative; z-index: 1; background: var(--pds-fundo); margin-top: 3.5rem; border: 1px solid var(--pds-borda); border-radius: var(--pds-raio); overflow: hidden; }
-    .tela .pds-nav { padding: .9rem 1.25rem; }
-    .tela__corpo { display: grid; gap: 1.25rem; padding: 1.5rem 1.25rem 1.75rem; }
+    .tela { position: relative; z-index: 1; background: var(--pds-fundo); margin-top: 2.5rem; border: 2px solid var(--pds-borda); border-radius: var(--pds-raio); overflow: hidden; }
+    .tela .pds-nav { padding: .9rem 1.5rem; box-shadow: inset 0 -2px var(--pds-borda); }
+    .tela__corpo { display: grid; gap: 1.25rem; padding: 1.5rem; }
     .tela__titulo { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-    .tela__titulo h2 { margin: 0; font-size: var(--pds-tam-g); font-weight: 600; }
+    .tela__titulo h2 { margin: 0; font-size: var(--pds-tam-g); }
     .tela .pds-etiqueta { margin-right: .3rem; }
 
     .parte { padding-top: 5rem; }
@@ -60,26 +76,26 @@
     .bloco > p code, .parte > p code { color: var(--pds-texto); }
 
     /* Exemplo + código */
-    .caixa { margin-top: 1.25rem; border: 1px solid var(--pds-borda); border-radius: var(--pds-raio); }
-    .caixa__barra { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0 .5rem 0 1.25rem; box-shadow: inset 0 -1px var(--pds-borda); }
+    .caixa { margin-top: 1.25rem; border: 2px solid var(--pds-borda); border-radius: var(--pds-raio); }
+    .caixa__barra { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0 .5rem 0 1.5rem; box-shadow: inset 0 -2px var(--pds-borda); }
     .caixa__barra .pds-abas { box-shadow: none; }
-    .exemplo { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.25rem; padding: 2rem 1.25rem; }
+    .exemplo { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.25rem; padding: 2rem 1.5rem; }
     .exemplo[hidden] { display: none; }
     .exemplo--coluna { flex-direction: column; align-items: stretch; }
     .exemplo--grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); align-items: start; }
     .caixa .pds-bloco-codigo { border: 0; border-radius: 0 0 var(--pds-raio) var(--pds-raio); max-height: 26rem; }
     .uso { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin: 1rem 0 0; font-size: var(--pds-tam-p); }
-    .uso dt { font-weight: 500; }
+    .uso dt { font-weight: 700; }
     .uso dd { margin: .2rem 0 0; color: var(--pds-texto-suave); }
     .a11y { margin-top: .75rem; font-size: var(--pds-tam-p); color: var(--pds-texto-suave); }
-    .a11y strong { color: var(--pds-texto); font-weight: 500; }
+    .a11y strong { color: var(--pds-texto); }
 
     /* Fundamentos */
     .grade { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); margin-top: 1.25rem; }
     .amostra { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-    .amostra__cor { display: block; height: 3.5rem; border-radius: var(--pds-raio); box-shadow: inset 0 0 0 1px var(--pds-borda); transition: transform .15s ease; }
+    .amostra__cor { display: block; height: 3.5rem; border-radius: var(--pds-raio); box-shadow: inset 0 0 0 2px var(--pds-borda); transition: transform .15s ease; }
     .amostra:hover .amostra__cor { transform: translateY(-2px); }
-    .amostra__nome { display: block; margin-top: .45rem; font-size: var(--pds-tam-p); font-weight: 500; }
+    .amostra__nome { display: block; margin-top: .45rem; font-size: var(--pds-tam-p); font-weight: 700; }
     .amostra__info { display: block; color: var(--pds-texto-suave); font-size: var(--pds-tam-pp); line-height: 1.5; }
     .amostra__info code { font-size: .7rem; }
     .tipos { display: grid; gap: 1.25rem; margin-top: 1.5rem; }
@@ -87,10 +103,78 @@
     .tipo > span { color: var(--pds-texto-suave); font-size: var(--pds-tam-pp); }
     .tipo > :last-child { margin: 0; }
     .espacos { display: grid; gap: .5rem; margin-top: 1.25rem; }
-    .espaco { display: grid; grid-template-columns: 7.5rem 1fr; align-items: center; gap: 1rem; font-size: var(--pds-tam-pp); color: var(--pds-texto-suave); }
+    .espaco { display: grid; grid-template-columns: 11rem 1fr; align-items: center; gap: 1rem; font-size: var(--pds-tam-pp); color: var(--pds-texto-suave); }
     .espaco i { display: block; height: .75rem; border-radius: 2px; background: var(--pds-destaque); }
     .raios { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 1.5rem; font-size: var(--pds-tam-pp); color: var(--pds-texto-suave); }
-    .raios i { display: block; width: 5rem; height: 3.5rem; margin-bottom: .4rem; border: 1px solid var(--pds-borda-campo); background: var(--pds-superficie); }
+    .raios i { display: block; width: 5rem; height: 3.5rem; margin-bottom: .4rem; border: 2px solid var(--pds-borda-campo); background: var(--pds-superficie); }
+
+    /* Guia de estilo */
+    .escolha { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; margin-top: 1rem; }
+    .escolha > span { flex: 0 0 5rem; font-weight: 700; }
+    .bola { width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: 50%; cursor: pointer; box-shadow: 0 0 0 2px var(--pds-borda); transition: transform .3s var(--pds-mola); }
+    .bola:focus-visible { border-radius: 50%; }
+    .bola:hover { transform: scale(1.12); }
+    .bola[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--pds-fundo), 0 0 0 6px var(--pds-destaque); }
+    .bola[data-estampa], .pano span { background: var(--pds-papel) var(--pds-estampa) 0 0 / var(--pds-ladrilho); }
+    .bola[data-acao] { background: var(--pds-acao); }
+    .panos { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 1.25rem 1rem; margin-top: 1.5rem; }
+    .pano { padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
+    .pano span { display: block; height: 10rem; margin-bottom: .45rem; border-radius: 22px; box-shadow: 0 0 0 2px var(--pds-borda); }
+    .pano[aria-pressed="true"] span { box-shadow: 0 0 0 4px var(--pds-destaque); }
+    .versoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+    .versoes p { margin: .6rem 0 0; color: var(--pds-texto-suave); }
+    .versao { height: 15rem; border-radius: var(--pds-raio); box-shadow: 0 0 0 2px var(--pds-borda); }
+    .versao--completa { background: var(--pds-papel) var(--pds-estampa) 0 0 / var(--pds-ladrilho); }
+    .versao--esparsa { background: var(--pds-superficie) var(--pds-estampa-mini) 100% 0 / calc(var(--pds-ladrilho) * .54) auto no-repeat; }
+    .fichas { display: flex; flex-wrap: wrap; gap: .2rem; }
+    .fichas button { padding: .3rem .8rem; border: 0; border-radius: 99px; background: none; color: var(--pds-texto-suave); font: 700 var(--pds-tam-p)/1.4 var(--pds-fonte); cursor: pointer; }
+    .fichas [aria-pressed="true"] { background: var(--pds-borda); color: var(--pds-texto); }
+    .caixa > .fichas { padding: .7rem 1rem; border-top: 2px solid var(--pds-borda); }
+    .pinturas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.75rem 1.25rem; margin-top: 1.5rem; }
+    .pinturas > div { display: grid; grid-template-rows: 11rem auto; gap: .6rem; }
+    .pinturas p { margin: 0; color: var(--pds-texto-suave); }
+    .pinturas p strong { color: var(--pds-texto); }
+    .pinturas .pds-cartao { min-width: 0; }
+    .demo-fundo { height: 40rem; overflow-y: auto; border: 2px solid var(--pds-borda); border-radius: var(--pds-raio); margin-top: 1rem; }
+    .demo-fundo .pds-tela { min-height: 100%; }
+
+    .prompt { white-space: pre-wrap; }
+    .caixa .prompt { max-height: none; }
+
+    /* Faça e não faça */
+    .pares { display: grid; gap: 3rem; margin-top: 2rem; }
+    .pares h3 { margin-bottom: .75rem; font-size: var(--pds-tam-g); }
+    .par { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+    .par { grid-template-rows: auto auto; }
+    .par figure { display: grid; grid-template-rows: subgrid; grid-row: span 2; row-gap: 0; margin: 0; }
+    .par figcaption { order: 2; margin-top: .7rem; }
+    .par figcaption b { display: flex; align-items: center; gap: .5rem; }
+    .par figcaption b::before { display: inline-grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; color: var(--pds-fundo); font-size: .85rem; line-height: 1; }
+    .faca figcaption b { color: var(--pds-sucesso); }
+    .faca figcaption b::before { content: "✓" / ""; background: var(--pds-sucesso); }
+    .nao figcaption b { color: var(--pds-erro); }
+    .nao figcaption b::before { content: "✕" / ""; background: var(--pds-erro); }
+    .palco { flex: 1; display: grid; align-content: center; gap: .75rem; min-height: 14rem; padding: 1.5rem; border: 2px solid var(--pds-borda); border-radius: var(--pds-raio); background: var(--pds-fundo); color: var(--pds-texto); }
+    .palco p, .palco h4 { margin: 0; }
+    .palco h4 { font-size: var(--pds-tam-g); }
+    .palco .linha { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+    .palco .pds-fila > * { height: 2.4rem; }
+    .palco .pds-blocos, .palco .pds-fila { gap: 7px; }
+    .palco .quadro { height: 9rem; border-radius: 20px; background: var(--pds-papel) var(--pds-estampa) 0 0 / var(--pds-ladrilho); box-shadow: 0 0 0 2px var(--pds-borda); }
+    /* os erros abaixo são de propósito, só para mostrar o que evitar */
+    .erro-pequena { background-size: 70px !important; }
+    .erro-cortada::before { background: var(--pds-estampa) 40px 30px / var(--pds-ladrilho) !important; }
+    .erro-contorno { border: 3px solid var(--pds-borda-campo); }
+    .erro-titulo { font: 400 1.9rem/1 var(--pds-fonte-nome) !important; }
+    .erro-abas { display: flex; flex-wrap: wrap; gap: .4rem; }
+    .erro-abas span { padding: .4rem 1rem; border: 2px solid transparent; border-radius: 99px; font-weight: 700; color: var(--pds-texto-suave); }
+    .erro-abas span:first-child { border: 8px solid transparent; padding: .1rem .7rem; color: var(--pds-sobre-acao); background: linear-gradient(var(--pds-acao) 0 0) padding-box, var(--pds-estampa) 0 0 / var(--pds-ladrilho) border-box; }
+    .erro-lista { margin: 0; padding: 0; list-style: none; line-height: 2.4; }
+    .erro-ponto { width: .9rem; height: .9rem; border-radius: 50%; }
+    .erro-dia { background: #FFFDF8 var(--pds-dia) 0 0 / var(--pds-ladrilho) !important; }
+    .erro-texto { padding: 1.4rem 1.5rem; border-radius: var(--pds-raio); background: var(--pds-papel) var(--pds-estampa) 0 0 / var(--pds-ladrilho); }
+    .erro-laco:hover .pds-botao { animation: laco .5s ease-in-out infinite alternate; }
+    @keyframes laco { from { transform: rotate(-3deg) translateY(4px); } to { transform: rotate(3deg) translateY(-8px); } }
 
     /* Começar e IA */
     .passos { margin-top: 1.25rem; }
@@ -98,28 +182,29 @@
     .ia { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 1.25rem; }
 
     .aviso-copia { position: fixed; left: 50%; bottom: 1.5rem; transform: translate(-50%, 1rem); opacity: 0; z-index: 20;
-      padding: .55rem 1rem; border-radius: var(--pds-raio); background: var(--pds-texto); color: var(--pds-fundo);
-      font-size: var(--pds-tam-p); font-weight: 500; pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
+      padding: .55rem 1rem; border-radius: 99px; background: var(--pds-texto); color: var(--pds-fundo);
+      font-size: var(--pds-tam-p); font-weight: 700; pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
     .aviso-copia.visivel { opacity: 1; transform: translate(-50%, 0); }
 
-    .rodape { margin-top: 6rem; padding-top: 1.5rem; border-top: 1px solid var(--pds-borda); font-size: var(--pds-tam-p); color: var(--pds-texto-suave); }
+    .rodape { margin-top: 6rem; padding-top: 1.5rem; border-top: 2px solid var(--pds-borda); font-size: var(--pds-tam-p); color: var(--pds-texto-suave); }
 
     /* Celular: o menu vira uma barra no topo */
     @media (max-width: 860px) {
       .doc { grid-template-columns: minmax(0, 1fr); }
-      .lateral { z-index: 10; height: auto; max-height: 100vh; padding: .75rem 1.25rem; border-right: 0; border-bottom: 1px solid var(--pds-borda); background: var(--pds-fundo); }
+      .lateral { z-index: 10; height: auto; max-height: 100vh; padding: .75rem 1.25rem; border-right: 0; border-bottom: 2px solid var(--pds-borda); background: var(--pds-fundo); }
       .lateral__topo { margin: 0; }
-      .menu > summary { display: inline-flex; margin-top: .25rem; list-style: none; cursor: pointer; color: var(--pds-texto); font-weight: 500; font-size: var(--pds-tam-p); }
+      .menu > summary { display: inline-flex; margin-top: .25rem; list-style: none; cursor: pointer; color: var(--pds-texto); font-weight: 700; font-size: var(--pds-tam-p); }
       .menu > summary::-webkit-details-marker { display: none; }
       .menu[open] { padding-bottom: 1rem; }
       .menu[open] > summary { margin-bottom: 1rem; color: var(--pds-destaque); }
       .conteudo { padding: 0 1.25rem 6rem; }
-      .abertura { padding-top: 8rem; }
+      .abertura { padding-top: 2.5rem; }
+      .par { grid-template-columns: minmax(0, 1fr); }
       .uso { grid-template-columns: 1fr; gap: .75rem; }
       .tipo { grid-template-columns: 1fr; gap: .25rem; }
       .tela__corpo .pds-tabela th:nth-child(2), .tela__corpo .pds-tabela td:nth-child(2) { display: none; }
     }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .amostra__cor, .aviso-copia { transition: none; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .amostra__cor, .aviso-copia, .bola { transition: none; } .erro-laco:hover .pds-botao { animation: none; } }
   </style>
 </head>
 <body>
@@ -146,13 +231,25 @@
   <main class="conteudo" id="inicio">
 
     <!-- ================= Abertura ================= -->
-    <header class="abertura pds-codigo">
-      <h1>Pôr do sol</h1>
-      <p class="pds-texto-suave">Um design system minimalista em CSS puro, tirado da capa do meu LinkedIn. Fundo liso, uma cor de destaque e as barras de código como assinatura. Funciona em HTML, React e Tailwind.</p>
+    <header class="abertura">
+      <h1 class="pds-nome" aria-label="Pôr do sol"><span aria-hidden="true">P</span><span aria-hidden="true">ô</span><span aria-hidden="true">r</span> <span aria-hidden="true">d</span><span aria-hidden="true">o</span> <span aria-hidden="true">s</span><span aria-hidden="true">o</span><span aria-hidden="true">l</span></h1>
+      <p class="pds-texto-suave">Componentes simples, com aquarela onde você quiser. Cada projeto escolhe uma estampa e uma cor de botão. O resto é igual em todos.</p>
       <div class="acoes">
         <a class="pds-botao" href="#comecar">Começar</a>
-        <a class="pds-link-seta" href="https://github.com/aliceoq/design-system">Ver no GitHub</a>
-        <a class="pds-link" href="por-do-sol.css" download>Baixar o CSS</a>
+        <a class="pds-link" href="#faca">Faça e não faça</a>
+        <a class="pds-link" href="https://github.com/aliceoq/design-system">Ver no GitHub</a>
+      </div>
+
+      <div class="pds-blocos" aria-hidden="true">
+        <div class="pds-fila"><i data-pintura="fundo"></i><i></i><i data-pintura="fundo"></i><i data-pintura="fundo"></i><i></i><i data-pintura="fundo"></i></div>
+        <div class="pds-fila"><i></i><i data-pintura="fundo"></i><i data-pintura="fundo"></i><i></i><i data-pintura="fundo"></i><i data-pintura="fundo"></i></div>
+        <div class="pds-fila"><i data-pintura="fundo"></i><i data-pintura="fundo"></i><i></i><i data-pintura="fundo"></i><i data-pintura="fundo"></i><i></i></div>
+      </div>
+      <div class="escolha" role="group" aria-label="Estampa desta página"><span>Estampa</span>
+        <button class="bola" type="button" data-estampa="codigo" aria-label="Código" title="Código"></button><button class="bola" type="button" data-estampa="janelas" aria-label="Janelas" title="Janelas"></button><button class="bola" type="button" data-estampa="ramos" aria-label="Ramos" title="Ramos"></button><button class="bola" type="button" data-estampa="leques" aria-label="Leques" title="Leques"></button><button class="bola" type="button" data-estampa="estrelas" aria-label="Estrelas" title="Estrelas"></button><button class="bola" type="button" data-estampa="listras" aria-label="Listras" title="Listras"></button><button class="bola" type="button" data-estampa="retalhos" aria-label="Retalhos" title="Retalhos"></button><button class="bola" type="button" data-estampa="xadrez" aria-label="Xadrez" title="Xadrez"></button><button class="bola" type="button" data-estampa="jardim" aria-label="Jardim" title="Jardim"></button><button class="bola" type="button" data-estampa="arcos" aria-label="Arcos" title="Arcos"></button><button class="bola" type="button" data-estampa="folhas" aria-label="Folhas" title="Folhas"></button><button class="bola" type="button" data-estampa="ondas" aria-label="Ondas" title="Ondas"></button><button class="bola" type="button" data-estampa="bolhas" aria-label="Bolhas" title="Bolhas"></button><button class="bola" type="button" data-estampa="azulejo" aria-label="Azulejo" title="Azulejo"></button>
+      </div>
+      <div class="escolha" role="group" aria-label="Cor do botão desta página"><span>Botão</span>
+        <button class="bola" type="button" data-acao="pessego" aria-label="Pêssego" title="Pêssego"></button><button class="bola" type="button" data-acao="rosa" aria-label="Rosa" title="Rosa"></button><button class="bola" type="button" data-acao="lilas" aria-label="Lilás" title="Lilás"></button><button class="bola" type="button" data-acao="amarelo" aria-label="Amarelo" title="Amarelo"></button>
       </div>
 
       <div class="tela" inert aria-label="Exemplo de tela montada só com componentes do sistema">
@@ -187,7 +284,7 @@
     <!-- ================= Começar ================= -->
     <section class="parte" id="comecar" data-grupo="Início" data-titulo="Começar">
       <h2>Começar</h2>
-      <p class="pds-texto-suave">Copie <code>por-do-sol.css</code> e a pasta <code>assets/</code> para o projeto e importe o CSS antes do seu. A fonte é a Inter. O tema segue o sistema; para forçar, use <code>data-tema="claro"</code> ou <code>"escuro"</code> no <code>&lt;html&gt;</code>.</p>
+      <p class="pds-texto-suave">Copie para o projeto o <code>por-do-sol.css</code>, a pasta <code>assets/</code>, o CSS da estampa escolhida e as imagens dela. Deixe os dois CSS na mesma pasta e importe antes do seu. Escolha <a class="pds-link" href="#estampas">uma estampa</a>. O tema segue o sistema; para forçar, use <code>data-tema="claro"</code> ou <code>"escuro"</code> no <code>&lt;html&gt;</code>.</p>
       <div class="caixa passos">
         <div class="caixa__barra">
           <div class="pds-abas" role="tablist" aria-label="Forma de instalar">
@@ -198,17 +295,22 @@
           <button class="pds-botao pds-botao--contorno pds-botao--pequeno" type="button" data-copiar-painel>Copiar</button>
         </div>
         <pre class="pds-bloco-codigo painel" role="tabpanel"><code>&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;
-&lt;link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"&gt;
+&lt;link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&amp;amp;family=Bagel+Fat+One&amp;amp;display=swap" rel="stylesheet"&gt;
 &lt;link rel="stylesheet" href="por-do-sol.css"&gt;
+&lt;link rel="stylesheet" href="estampa-codigo.css"&gt;
 &lt;link rel="stylesheet" href="meu-estilo.css"&gt;</code></pre>
         <pre class="pds-bloco-codigo painel" role="tabpanel" hidden><code>// main.tsx: antes do CSS do projeto
 import "./design-system/por-do-sol.css";
+import "./design-system/estampa-codigo.css";
 import "./index.css";
 
 // Componentes usam as classes normalmente
 export function Projeto() {
   return &lt;a className="pds-cartao" href="/projeto"&gt;...&lt;/a&gt;;
 }
+
+// Escolhas do projeto: vão no &lt;html&gt;
+// &lt;html data-acao="lilas" data-fundo="canto"&gt;
 
 // Botão de tema: só troca o atributo
 document.documentElement.dataset.tema = "claro";</code></pre>
@@ -231,6 +333,290 @@ document.documentElement.dataset.tema = "claro";</code></pre>
       </div>
     </section>
 
+    <!-- ================= Guia de estilo ================= -->
+    <section class="parte" id="ideia" data-grupo="Guia de estilo" data-titulo="A ideia">
+      <h2>A ideia</h2>
+      <p class="pds-texto-suave">Um meio-termo entre o minimalista e o divertido.</p>
+      <ul class="pds-lista" style="margin-top:1rem">
+        <li><div><b>Simples por padrão</b><span class="pds-texto-suave">A peça funciona sem pintura nenhuma.</span></div></li>
+        <li><div><b>Um atributo personaliza</b><span class="pds-texto-suave"><code>data-pintura</code> é igual em todo componente.</span></div></li>
+        <li><div><b>Uma paleta só</b><span class="pds-texto-suave">As 14 estampas usam as mesmas cores.</span></div></li>
+        <li><div><b>Bem arredondado</b><span class="pds-texto-suave">Botão em pílula, caixa de canto largo, contorno claro.</span></div></li>
+        <li><div><b>Movimento pequeno</b><span class="pds-texto-suave">Só quando a pessoa faz alguma coisa. Sem som.</span></div></li>
+      </ul>
+    </section>
+
+    <section class="parte" id="faca" data-grupo="Guia de estilo" data-titulo="Faça e não faça">
+      <h2>Faça e não faça</h2>
+      <p class="pds-texto-suave">Os exemplos seguem a estampa e o tema escolhidos nesta página.</p>
+      <div class="pares">
+        <div><h3>Tamanho da estampa</h3><div class="par">
+          <figure class="faca">
+            <div class="palco" inert><div class="quadro"></div></div>
+            <figcaption><b>Faça</b>Deixe a estampa no tamanho dela, a partir de 240px. Em peça pequena aparece só um recorte.</figcaption>
+          </figure>
+          <figure class="nao">
+            <div class="palco" inert><div class="quadro erro-pequena"></div></div>
+            <figcaption><b>Não faça</b>Não encolha para caber mais desenho. A aquarela vira ruído.</figcaption>
+          </figure>
+        </div></div>
+        <div><h3>Uma estampa por projeto</h3><div class="par">
+          <figure class="faca">
+            <div class="palco" inert><div class="pds-cartao" data-pintura="borda"><strong>Me manda uma mensagem</strong></div><div class="pds-blocos"><div class="pds-fila"><i></i><i data-pintura="fundo"></i><i></i><i></i></div><div class="pds-fila"><i></i><i data-pintura="fundo"></i><i></i><i></i></div></div></div>
+            <figcaption><b>Faça</b>Use a mesma estampa em tudo. É ela que dá a cara do projeto.</figcaption>
+          </figure>
+          <figure class="nao">
+            <div class="palco" inert><div class="pds-cartao" data-pintura="borda" data-estampa="leques"><strong>Me manda uma mensagem</strong></div><div class="pds-cartao" data-pintura="faixa" data-estampa="xadrez" style="--pds-faixa:2.5rem"><strong>Projetos</strong></div></div>
+            <figcaption><b>Não faça</b>Não misture estampas na mesma tela, mesmo com a paleta igual.</figcaption>
+          </figure>
+        </div></div>
+        <div><h3>Quantas peças pintar</h3><div class="par">
+          <figure class="faca">
+            <div class="palco" inert><div class="pds-cartao"><strong>12 h estudadas</strong></div><div class="pds-cartao"><strong>4 matérias</strong></div><div class="pds-cartao" data-pintura="borda"><strong>3 dias seguidos</strong></div></div>
+            <figcaption><b>Faça</b>Pinte uma ou duas peças por tela, as que merecem atenção.</figcaption>
+          </figure>
+          <figure class="nao">
+            <div class="palco" inert><div class="pds-cartao" data-pintura="borda"><strong>12 h estudadas</strong></div><div class="pds-cartao" data-pintura="borda"><strong>4 matérias</strong></div><div class="pds-cartao" data-pintura="borda"><strong>3 dias seguidos</strong></div></div>
+            <figcaption><b>Não faça</b>Não pinte tudo. Se tudo chama atenção, nada chama.</figcaption>
+          </figure>
+        </div></div>
+        <div><h3>Texto e pintura</h3><div class="par">
+          <figure class="faca">
+            <div class="palco" inert><div class="pds-cartao" data-pintura="suave"><h4>Deploy feito</h4><p>O portfólio está no ar com o tema novo.</p></div></div>
+            <figcaption><b>Faça</b>Texto embaixo da pintura só no <code>suave</code>. Nos outros, a peça já separa o espaço do texto.</figcaption>
+          </figure>
+          <figure class="nao">
+            <div class="palco" inert><div class="erro-texto"><h4>Deploy feito</h4><p>O portfólio está no ar com o tema novo.</p></div></div>
+            <figcaption><b>Não faça</b>Não escreva direto sobre a estampa cheia.</figcaption>
+          </figure>
+        </div></div>
+        <div><h3>Completa ou esparsa</h3><div class="par">
+          <figure class="faca">
+            <div class="palco" inert><div class="pds-cartao" data-pintura="canto" style="min-height:10rem"><h4>3 dias</h4><p>seguidos</p></div></div>
+            <figcaption><b>Faça</b>No canto, use a versão esparsa: os motivos vão rareando, inteiros.</figcaption>
+          </figure>
+          <figure class="nao">
+            <div class="palco" inert><div class="pds-cartao erro-cortada" data-pintura="canto" style="min-height:10rem"><h4>3 dias</h4><p>seguidos</p></div></div>
+            <figcaption><b>Não faça</b>Não corte a versão completa em um canto. Ela é para barras, molduras e blocos.</figcaption>
+          </figure>
+        </div></div>
+        <div><h3>Contorno das caixas</h3><div class="par">
+          <figure class="faca">
+            <div class="palco" inert><div class="pds-cartao"><strong>Encurtador de links</strong></div><input class="pds-entrada" aria-label="Exemplo" placeholder="Seu e-mail"></div>
+            <figcaption><b>Faça</b>Contorno claro em caixa e moldura. A linha escura fica no campo, na chave e no botão de contorno, onde dá para clicar.</figcaption>
+          </figure>
+          <figure class="nao">
+            <div class="palco" inert><div class="pds-cartao erro-contorno"><strong>Encurtador de links</strong></div><div class="pds-cartao erro-contorno"><strong>API de pedidos</strong></div></div>
+            <figcaption><b>Não faça</b>Não ponha linha escura em cartão. Pesa e parece clicável.</figcaption>
+          </figure>
+        </div></div>
+        <div><h3>Fonte gordinha</h3><div class="par">
+          <figure class="faca">
+            <div class="palco" inert><p class="pds-nome" style="font-size:3.2rem">Alice</p><h4>Projetos</h4><p>Encurtador de links</p></div>
+            <figcaption><b>Faça</b>Só no nome da pessoa ou do projeto, grande, uma vez por página.</figcaption>
+          </figure>
+          <figure class="nao">
+            <div class="palco" inert><h4 class="erro-titulo">Projetos</h4><p>Encurtador de links</p><h4 class="erro-titulo">Experiência</h4><p>Desenvolvedora full stack</p></div>
+            <figcaption><b>Não faça</b>Não use em título de seção, cartão ou botão.</figcaption>
+          </figure>
+        </div></div>
+        <div><h3>Botões</h3><div class="par">
+          <figure class="faca">
+            <div class="palco" inert><div class="linha"><span class="pds-botao">Salvar</span><span class="pds-botao pds-botao--contorno">Cancelar</span></div></div>
+            <figcaption><b>Faça</b>Um botão cheio por tela, com o texto dizendo o que ele faz.</figcaption>
+          </figure>
+          <figure class="nao">
+            <div class="palco" inert><div class="linha"><span class="pds-botao">Salvar</span><span class="pds-botao">Cancelar</span><span class="pds-botao">Ajuda</span></div></div>
+            <figcaption><b>Não faça</b>Não ponha dois botões cheios juntos: não dá para saber qual é o principal.</figcaption>
+          </figure>
+        </div></div>
+        <div><h3>Abas</h3><div class="par">
+          <figure class="faca">
+            <div class="palco" inert><div class="pds-abas"><span class="pds-aba" aria-selected="true">Todos</span><span class="pds-aba">No ar</span><span class="pds-aba">Rascunhos</span></div></div>
+            <figcaption><b>Faça</b>Sublinhado simples, na cor de destaque.</figcaption>
+          </figure>
+          <figure class="nao">
+            <div class="palco" inert><div class="erro-abas"><span>Todos</span><span>No ar</span><span>Rascunhos</span></div></div>
+            <figcaption><b>Não faça</b>Não use pílula nem pintura em aba. Ela fica com cara de botão.</figcaption>
+          </figure>
+        </div></div>
+        <div><h3>Cores dos blocos</h3><div class="par">
+          <figure class="faca">
+            <div class="palco" inert><div class="pds-blocos"><div class="pds-fila"><i></i><i data-pintura="fundo"></i><i></i><i></i></div><div class="pds-fila"><i></i><i data-pintura="fundo"></i><i></i><i></i></div></div></div>
+            <figcaption><b>Faça</b>Use as quatro cores: pêssego, rosa, lilás e amarelo. Elas já alternam sozinhas.</figcaption>
+          </figure>
+          <figure class="nao">
+            <div class="palco" inert><div class="pds-blocos" style="--pds-cor:var(--pds-lilas)"><div class="pds-fila"><i style="--pds-cor:var(--pds-lilas)"></i><i data-pintura="fundo"></i><i style="--pds-cor:var(--pds-lilas)"></i><i style="--pds-cor:var(--pds-lilas)"></i></div><div class="pds-fila"><i style="--pds-cor:var(--pds-lilas)"></i><i data-pintura="fundo"></i><i style="--pds-cor:var(--pds-lilas)"></i><i style="--pds-cor:var(--pds-lilas)"></i></div></div></div>
+            <figcaption><b>Não faça</b>Não deixe os blocos de uma cor só.</figcaption>
+          </figure>
+        </div></div>
+        <div><h3>Listas</h3><div class="par">
+          <figure class="faca">
+            <div class="palco"><ul class="pds-lista"><li><a href="#faca"><b>Portfólio</b></a></li><li><a href="#faca"><b>API de pedidos</b></a></li><li><a href="#faca"><b>Design system</b></a></li></ul></div>
+            <figcaption><b>Faça</b>Use a estrela, igual em todos os itens. Ela gira ao apontar.</figcaption>
+          </figure>
+          <figure class="nao">
+            <div class="palco"><ul class="erro-lista"><li>🚀 <b>Portfólio</b></li><li>🔥 <b>API de pedidos</b></li><li>🎨 <b>Design system</b></li></ul></div>
+            <figcaption><b>Não faça</b>Não troque a estrela por emoji.</figcaption>
+          </figure>
+        </div></div>
+        <div><h3>Tema escuro</h3><div class="par">
+          <figure class="faca">
+            <div class="palco" inert data-tema="escuro"><div class="quadro"></div></div>
+            <figcaption><b>Faça</b>No escuro, use a versão da noite. O CSS já troca sozinho.</figcaption>
+          </figure>
+          <figure class="nao">
+            <div class="palco" inert data-tema="escuro"><div class="quadro erro-dia"></div></div>
+            <figcaption><b>Não faça</b>Não leve a versão clara para o escuro, nem escureça com filtro.</figcaption>
+          </figure>
+        </div></div>
+        <div><h3>Movimento</h3><div class="par">
+          <figure class="faca">
+            <div class="palco"><div class="linha"><button class="pds-botao" type="button">Aponte aqui</button></div></div>
+            <figcaption><b>Faça</b>O movimento responde a um gesto ou à entrada, dura menos de 1 segundo e acontece uma vez.</figcaption>
+          </figure>
+          <figure class="nao">
+            <div class="palco erro-laco"><div class="linha"><button class="pds-botao" type="button">Aponte aqui</button></div></div>
+            <figcaption><b>Não faça</b>Não deixe nada em laço chamando atenção. E som, nunca.</figcaption>
+          </figure>
+        </div></div>
+        <div><h3>Estrelas e símbolos</h3><div class="par">
+          <figure class="faca">
+            <div class="palco" inert><h4>Leituras</h4><label class="pds-opcao"><input type="checkbox" checked> Já li</label><span class="pds-nota" style="--pds-nota:4"></span></div>
+            <figcaption><b>Faça</b>Use a estrela onde ela diz algo: item de lista, opção marcada, nota, passo atual, carregando.</figcaption>
+          </figure>
+          <figure class="nao">
+            <div class="palco" inert><h4>Leituras <span class="pds-destaque">₊‧.°.⋆</span></h4><p>⋆ Já li ⋆</p><p class="pds-destaque" style="text-align:center">₊‧.°.⋆✮⋆.°.‧₊</p></div>
+            <figcaption><b>Não faça</b>Não espalhe símbolos em título, divisor, menu ou rodapé.</figcaption>
+          </figure>
+        </div></div>
+        <div><h3>Cor de estado</h3><div class="par">
+          <figure class="faca">
+            <div class="palco" inert><span class="pds-status pds-status--sucesso">No ar</span><span class="pds-status pds-status--aviso">Em andamento</span><span class="pds-status pds-status--erro">Fora do ar</span></div>
+            <figcaption><b>Faça</b>Escreva o estado junto da cor.</figcaption>
+          </figure>
+          <figure class="nao">
+            <div class="palco" inert><span class="erro-ponto" style="background:var(--pds-sucesso)"></span><span class="erro-ponto" style="background:var(--pds-aviso)"></span><span class="erro-ponto" style="background:var(--pds-erro)"></span></div>
+            <figcaption><b>Não faça</b>Não deixe a cor sozinha. Nem todo mundo diferencia verde de vermelho.</figcaption>
+          </figure>
+        </div></div>
+      </div>
+    </section>
+
+    <section class="parte" id="estampas" data-grupo="Guia de estilo" data-titulo="Estampas">
+      <h2>Estampas</h2>
+      <p class="pds-texto-suave">Clique para vestir esta página. No projeto, importe <code>estampa-nome.css</code> e copie as imagens dela, da pasta <code>estampas/</code>.</p>
+      <div class="panos">
+        <button class="pano" type="button" data-estampa="codigo"><span></span>Código</button><button class="pano" type="button" data-estampa="janelas"><span></span>Janelas</button><button class="pano" type="button" data-estampa="ramos"><span></span>Ramos</button><button class="pano" type="button" data-estampa="leques"><span></span>Leques</button><button class="pano" type="button" data-estampa="estrelas"><span></span>Estrelas</button><button class="pano" type="button" data-estampa="listras"><span></span>Listras</button><button class="pano" type="button" data-estampa="retalhos"><span></span>Retalhos</button><button class="pano" type="button" data-estampa="xadrez"><span></span>Xadrez</button><button class="pano" type="button" data-estampa="jardim"><span></span>Jardim</button><button class="pano" type="button" data-estampa="arcos"><span></span>Arcos</button><button class="pano" type="button" data-estampa="folhas"><span></span>Folhas</button><button class="pano" type="button" data-estampa="ondas"><span></span>Ondas</button><button class="pano" type="button" data-estampa="bolhas"><span></span>Bolhas</button><button class="pano" type="button" data-estampa="azulejo"><span></span>Azulejo</button>
+      </div>
+      <div class="bloco">
+        <h3>Duas versões de cada uma</h3>
+        <p>O componente já escolhe a certa. Isto só importa se você for usar a imagem direto.</p>
+        <div class="versoes">
+          <div><div class="versao versao--completa"></div><p><strong>Completa.</strong> Repete sem emenda. Barras, molduras, faixas e blocos.</p></div>
+          <div><div class="versao versao--esparsa"></div><p><strong>Esparsa.</strong> Motivos inteiros que rareiam. Cantos, topo e rodapé.</p></div>
+        </div>
+      </div>
+
+      <div class="bloco" id="nova-estampa">
+        <h3>Pedir uma estampa nova</h3>
+        <p>Troque o que está entre colchetes e cole na IA, com o repositório aberto.</p>
+        <div class="caixa" data-prompts>
+          <div class="caixa__barra">
+            <div class="pds-abas" role="tablist" aria-label="Prompt">
+              <button class="pds-aba" role="tab" type="button" aria-selected="true">Criar</button>
+              <button class="pds-aba" role="tab" type="button" aria-selected="false">Ajustar</button>
+            </div>
+            <button class="pds-botao pds-botao--contorno pds-botao--pequeno" type="button">Copiar</button>
+          </div>
+          <pre class="pds-bloco-codigo prompt" role="tabpanel"><code>Leia o DESIGN.md e o scripts/pintar-estampas.py deste design system e crie uma estampa nova.
+
+Nome: [marinho]
+Tema: [conchas, estrelas-do-mar e algas]
+Ritmo: [motivos soltos e espaçados / peças encaixadas / linhas]
+Clima: [calmo, poucos elementos grandes]
+Referência: [cole uma imagem, só como inspiração, sem copiar]
+
+Regras:
+1. Desenhe por código, no scripts/pintar-estampas.py, com o mesmo pincel das outras. Não use a imagem de referência direto.
+2. Use só as cores de PAL. De noite, use as sombras de SOM: cada cor escurece para o magenta ou o violeta, nunca para preto, cinza ou marrom.
+3. Tem que parecer aquarela: pinceladas únicas, tinta mais forte na beira e mais aguada no meio, contorno irregular. Nada de forma lisa de vetor.
+4. Faça as duas versões, no claro e na noite. A completa repete sem emenda e não deixa buraco vazio em uma barra fina. A esparsa (canto, mini, topo e base) usa motivos inteiros que vão rareando, sem corte e sem transparência.
+5. A repetição não pode chamar atenção: varie ângulo, cor e posição, e não embole os motivos.
+6. O tamanho fica entre 280 e 400px, com motivos que se reconhecem de longe.
+7. Entregue os 10 arquivos em estampas/, o estampa-[nome].css igual aos outros, e inclua a estampa no index.html e nas listas do DESIGN.md e do README.md.
+
+Antes de terminar, me mostre a estampa repetida em 3 por 3, em uma barra de progresso, em uma moldura e em um canto, no claro e no escuro. Olhe as imagens e corrija o que não seguir as regras.</code></pre>
+          <pre class="pds-bloco-codigo prompt" role="tabpanel" hidden><code>Ajuste a estampa [ramos], sem mexer nas outras.
+
+O que me incomoda: [a repetição está embolada]
+Onde: [versão completa / esparsa], no [claro / escuro]
+O que eu gosto e deve ficar: [as cores e as folhas]
+
+Siga as regras de "Pedir uma estampa nova" do DESIGN.md. Pinte de novo, compare antes e depois lado a lado, e me mostre em uma barra, uma moldura e um canto.</code></pre>
+        </div>
+        <p class="a11y">Diga o que incomoda e o que deve ficar. Só "não gostei" faz a IA mudar também o que estava bom.</p>
+      </div>
+    </section>
+
+    <section class="parte" id="pintura" data-grupo="Guia de estilo" data-titulo="Pintura">
+      <h2>Pintura</h2>
+      <p class="pds-texto-suave">Todo componente é simples. Para personalizar, use <code>data-pintura</code>.</p>
+      <div class="pinturas">
+        <div><div class="pds-cartao"><h3>Encurtador de links</h3><p class="pds-texto-suave">Descrição curta.</p></div>
+          <p><strong>Simples</strong> <br>O padrão. A maioria das peças fica assim.</p></div>
+        <div><div class="pds-cartao" data-pintura="borda"><h3>Encurtador de links</h3><p class="pds-texto-suave">Descrição curta.</p></div>
+          <p><strong>Borda</strong> <code>borda</code><br>Moldura pintada. Para a caixa mais importante da tela.</p></div>
+        <div><div class="pds-cartao" data-pintura="faixa"><h3>Encurtador de links</h3><p class="pds-texto-suave">Descrição curta.</p></div>
+          <p><strong>Faixa</strong> <code>faixa</code><br>Tira no topo. Boa para cartão de conteúdo.</p></div>
+        <div><div class="pds-cartao" data-pintura="canto"><h3>Encurtador de links</h3><p class="pds-texto-suave">Descrição curta.</p></div>
+          <p><strong>Canto</strong> <code>canto</code><br>Motivos que rareiam. Boa para número e resumo.</p></div>
+        <div><div class="pds-cartao" data-pintura="lado"><h3>Encurtador de links</h3><p class="pds-texto-suave">Descrição curta.</p></div>
+          <p><strong>Lado</strong> <code>lado</code><br>Some para a esquerda. Boa para cartão largo.</p></div>
+        <div><div class="pds-cartao" data-pintura="suave"><h3>Encurtador de links</h3><p class="pds-texto-suave">Descrição curta.</p></div>
+          <p><strong>Clarinho</strong> <code>suave</code><br>Bem apagada, embaixo do texto. Boa para aviso.</p></div>
+      </div>
+      <pre class="pds-bloco-codigo" style="margin-top:1.75rem"><code>&lt;div class="pds-cartao" data-pintura="borda"&gt;…&lt;/div&gt;
+
+&lt;!-- ajustes finos, se precisar --&gt;
+&lt;div class="pds-cartao" data-pintura="borda" style="--pds-moldura: 18px"&gt;…&lt;/div&gt;
+&lt;div class="pds-cartao" data-pintura="faixa" style="--pds-faixa: 5rem"&gt;…&lt;/div&gt;</code></pre>
+      <p class="a11y"><code>fundo</code> preenche a peça inteira e só serve para as que não têm texto: bloco, barra de progresso e chave.</p>
+    </section>
+
+    <section class="parte" id="fundos" data-grupo="Guia de estilo" data-titulo="Fundo da página">
+      <h2>Fundo da página</h2>
+      <p class="pds-texto-suave">Escolha um para o projeto, no <code>&lt;html&gt;</code>, e envolva o conteúdo com <code>.pds-folha</code>. Sem o atributo, o fundo é liso.</p>
+      <div class="fichas" id="fichas-fundo" role="group" aria-label="Fundo do exemplo" style="margin-top:1.25rem">
+        <button type="button" data-v="">Liso</button><button type="button" data-v="suave">Clarinho</button><button type="button" data-v="canto">Cantos</button><button type="button" data-v="descida">Do topo</button><button type="button" data-v="estampado">Estampado</button>
+      </div>
+      <div class="demo-fundo" tabindex="0" role="region" aria-label="Exemplo de fundo"><div class="pds-tela" id="demo-fundo" data-fundo="canto">
+        <div class="pds-folha">
+          <div class="tela__titulo" style="padding-top:1.5rem"><h3 style="margin:0;font-size:var(--pds-tam-gg)">Minha semana</h3></div>
+          <div class="pds-cartao" style="margin-top:1rem"><p>12 horas estudadas, em 4 matérias.</p></div>
+        </div>
+      </div></div>
+      <pre class="pds-bloco-codigo" style="margin-top:1.25rem"><code id="codigo-fundo"></code></pre>
+      <p class="a11y">Com fundo pintado, deixe os cartões simples. Com fundo liso, pinte uma ou duas peças.</p>
+    </section>
+
+    <section class="parte" id="movimento" data-grupo="Guia de estilo" data-titulo="Movimento">
+      <h2>Movimento</h2>
+      <p class="pds-texto-suave">Já vem nos componentes. Desliga sozinho para quem pede menos movimento, ou com <code>data-movimento="nao"</code>.</p>
+      <ul class="pds-lista" style="margin-top:1rem">
+        <li><a href="#lista"><b>Lista</b><span class="pds-texto-suave">a estrela gira</span><span class="pds-lista__guia"></span><b>ao apontar</b></a></li>
+        <li><a href="#link"><b>Link</b><span class="pds-texto-suave">uma onda se desenha no lugar do traço</span><span class="pds-lista__guia"></span><b>ao apontar</b></a></li>
+        <li><a href="#botao"><b>Botão</b><span class="pds-texto-suave">uma estrela nasce ao lado do texto</span><span class="pds-lista__guia"></span><b>ao apontar</b></a></li>
+        <li><a href="#pintura"><b>Moldura pintada</b><span class="pds-texto-suave">a pintura desliza</span><span class="pds-lista__guia"></span><b>ao apontar</b></a></li>
+        <li><a href="#opcoes"><b>Chave</b><span class="pds-texto-suave">a bolinha estica</span><span class="pds-lista__guia"></span><b>ao apertar</b></a></li>
+        <li><a href="#opcoes"><b>Opção</b><span class="pds-texto-suave">a estrela entra girando</span><span class="pds-lista__guia"></span><b>ao marcar</b></a></li>
+        <li><a href="#passos"><b>Passos</b><span class="pds-texto-suave">o ponto vira estrela</span><span class="pds-lista__guia"></span><b>ao trocar</b></a></li>
+        <li><a href="#festa"><b>Deu certo</b><span class="pds-texto-suave">estrelinhas saltam do botão</span><span class="pds-lista__guia"></span><b>ao concluir</b></a></li>
+        <li><a href="#carregando"><b>Progresso</b><span class="pds-texto-suave">a tinta enche a barra</span><span class="pds-lista__guia"></span><b>ao entrar</b></a></li>
+        <li><a href="#inicio"><b>Tema</b><span class="pds-texto-suave">a cor nova se abre a partir do botão</span><span class="pds-lista__guia"></span><b>ao trocar</b></a></li>
+      </ul>
+    </section>
+
     <!-- ================= Fundamentos ================= -->
     <section class="parte" id="cores" data-grupo="Fundamentos" data-titulo="Cores">
       <h2>Cores</h2>
@@ -239,20 +625,21 @@ document.documentElement.dataset.tema = "claro";</code></pre>
       <div class="grade" id="cores-tema"></div>
       <h3 style="margin-top:2rem">Status</h3>
       <div class="grade" id="cores-status"></div>
-      <h3 style="margin-top:2rem">Paleta da capa</h3>
-      <p class="pds-texto-suave">Só decoração e etiquetas. Como texto, não passam no contraste.</p>
+      <h3 style="margin-top:2rem">Paleta das estampas</h3>
+      <p class="pds-texto-suave">Só decoração, etiquetas e fundo de botão. Como texto, não passam no contraste.</p>
       <div class="grade" id="cores-paleta"></div>
     </section>
 
     <section class="parte" id="tipografia" data-grupo="Fundamentos" data-titulo="Tipografia">
       <h2>Tipografia</h2>
-      <p class="pds-texto-suave">Inter, leve. Corpo em 300, títulos de seção em 500, nome e h1 em 700.</p>
+      <p class="pds-texto-suave">Onest em tudo: texto em 500, títulos em 700. Bagel Fat One só no nome.</p>
       <div class="tipos">
-        <div class="tipo"><span>h1 · 700 · até 3rem</span><p style="font-size:var(--pds-tam-ggg);font-weight:700;letter-spacing:-.02em;line-height:1.15">Alice Oliveira</p></div>
-        <div class="tipo"><span>h2 · 600 · 1.75rem</span><p style="font-size:var(--pds-tam-gg);font-weight:600;line-height:1.15">Projetos</p></div>
-        <div class="tipo"><span>h3 · 500 · 1rem</span><p style="font-size:var(--pds-tam-m);font-weight:500">Encurtador de links</p></div>
-        <div class="tipo"><span>.pds-secao</span><p class="pds-secao">Experiência</p></div>
-        <div class="tipo"><span>corpo · 300 · .875rem</span><p>Texto leve, com <strong>negrito em 600</strong> e um <a class="pds-link" href="#tipografia">link sublinhado</a>.</p></div>
+        <div class="tipo"><span>.pds-nome · uma vez por página</span><p class="pds-nome" style="font-size:clamp(3rem,8vw,5rem)">Alice Oliveira</p></div>
+        <div class="tipo"><span>h1 · 700 · até 3rem</span><p style="font-size:var(--pds-tam-ggg);font-weight:700;letter-spacing:-.02em;line-height:1.15">Minha semana</p></div>
+        <div class="tipo"><span>h2 · 700 · 1.5rem</span><p style="font-size:var(--pds-tam-gg);font-weight:700;line-height:1.15">Projetos</p></div>
+        <div class="tipo"><span>h3 · 700 · 1.0625rem</span><p style="font-weight:700">Encurtador de links</p></div>
+        <div class="tipo"><span>.pds-secao</span><p class="pds-secao" style="font-weight:700">Experiência</p></div>
+        <div class="tipo"><span>corpo · 500 · 1.0625rem</span><p>Texto com <strong>negrito em 700</strong> e um <a class="pds-link" href="#tipografia">link sublinhado</a>.</p></div>
         <div class="tipo"><span>.pds-texto-suave</span><p class="pds-texto-suave">Datas, descrições e textos de apoio.</p></div>
         <div class="tipo"><span>mono</span><p><code>var(--pds-fonte-mono)</code></p></div>
       </div>
@@ -260,66 +647,35 @@ document.documentElement.dataset.tema = "claro";</code></pre>
 
     <section class="parte" id="espacos" data-grupo="Fundamentos" data-titulo="Espaços e raios">
       <h2>Espaços e raios</h2>
-      <p class="pds-texto-suave">Uma escala de 8 espaços e dois raios. Separe blocos com espaço; use <code>.pds-divisor</code> só quando o espaço não bastar.</p>
+      <p class="pds-texto-suave">Uma escala de 8 espaços e três raios. Separe blocos com espaço; use <code>.pds-divisor</code> só quando o espaço não bastar.</p>
       <div class="espacos" id="espacos-lista"></div>
       <div class="raios">
-        <span><i style="border-radius:var(--pds-raio)"></i><code>--pds-raio</code> 8px</span>
-        <span><i style="border-radius:var(--pds-raio-p)"></i><code>--pds-raio-p</code> 6px</span>
-      </div>
-    </section>
-
-    <section class="parte" id="assinatura" data-grupo="Fundamentos" data-titulo="Assinatura">
-      <h2>Assinatura</h2>
-      <p class="pds-texto-suave">As barras de código da capa: é o que faz um projeto parecer meu. Use uma das três peças por página.</p>
-
-      <div class="bloco">
-        <h3><code>.pds-codigo</code></h3>
-        <p>Põe as barras no canto superior direito de um bloco, sumindo para a esquerda. É o que está no topo desta página.</p>
-        <pre class="pds-bloco-codigo" style="margin-top:1.25rem"><code>&lt;header class="pds-codigo"&gt;
-  &lt;h1&gt;Alice Oliveira&lt;/h1&gt;
-&lt;/header&gt;</code></pre>
-        <dl class="uso"><div><dt>Use quando</dt><dd>For o hero ou o cabeçalho principal.</dd></div><div><dt>Evite quando</dt><dd>Já houver <code>.pds-barras</code> ou <code>.pds-capa</code> na mesma tela.</dd></div></dl>
-      </div>
-
-      <div class="bloco">
-        <h3><code>.pds-barras</code></h3>
-        <p>As mesmas barras como um bloco solto, para preencher um espaço vazio do layout.</p>
-        <div class="exemplo">
-          <span class="pds-barras" aria-hidden="true"></span>
-        </div>
-        <dl class="uso"><div><dt>Use quando</dt><dd>Sobrar espaço numa coluna, como no portfólio.</dd></div><div><dt>Evite quando</dt><dd>O bloco precisar carregar informação: é só decoração.</dd></div></dl>
-      </div>
-
-      <div class="bloco">
-        <h3><code>.pds-capa</code></h3>
-        <p>O painel com o degradê da capa. É o único lugar do sistema com degradê.</p>
-        <div class="exemplo exemplo--coluna">
-          <div class="pds-capa" aria-hidden="true"></div>
-        </div>
-        <dl class="uso"><div><dt>Use quando</dt><dd>Quiser um banner para um projeto. No máximo um por página.</dd></div><div><dt>Evite quando</dt><dd>For pôr texto em cima: a arte nunca tem palavras.</dd></div></dl>
+        <span><i style="border-radius:var(--pds-raio-pilula)"></i><code>--pds-raio-pilula</code><br>botão, campo, etiqueta</span>
+        <span><i style="border-radius:var(--pds-raio)"></i><code>--pds-raio</code> 26px<br>caixas</span>
+        <span><i style="border-radius:var(--pds-raio-p)"></i><code>--pds-raio-p</code> 10px<br>peças pequenas</span>
       </div>
     </section>
 
     <!-- ================= Componentes ================= -->
     <section class="parte" id="componentes">
       <h2>Componentes</h2>
-      <p class="pds-texto-suave">Cada exemplo é o próprio código: a aba Código mostra exatamente o que está na tela.</p>
+      <p class="pds-texto-suave">Cada exemplo é o próprio código: a aba Código mostra exatamente o que está na tela. Os botões embaixo trocam a pintura.</p>
 
       <div class="bloco" id="botao" data-grupo="Componentes" data-titulo="Botão">
         <h3>Botão</h3>
-        <p>Ação principal lisa, na cor de destaque. Ação secundária com contorno.</p>
-        <div class="exemplo">
+        <p>Pílula lisa na cor de ação. Ação secundária com contorno. Ao apontar, uma estrela nasce ao lado do texto, sem mudar o tamanho do botão. Para mudar o respiro dos lados, use <code>--pds-lado</code>.</p>
+        <div class="exemplo" data-alvo=".pds-botao" data-pinturas="borda">
           <button class="pds-botao" type="button">Salvar</button>
           <button class="pds-botao pds-botao--contorno" type="button">Cancelar</button>
           <button class="pds-botao pds-botao--pequeno" type="button">Pequeno</button>
           <button class="pds-botao" type="button" disabled>Desativado</button>
         </div>
-        <dl class="uso"><div><dt>Use quando</dt><dd>A pessoa for fazer algo: salvar, enviar, abrir.</dd></div><div><dt>Evite quando</dt><dd>For só ir para outra página: use link. E nunca dois botões lisos lado a lado.</dd></div></dl>
+        <dl class="uso"><div><dt>Use quando</dt><dd>A pessoa for fazer algo: salvar, enviar, abrir.</dd></div><div><dt>Evite quando</dt><dd>For só ir para outra página: use link. E nunca dois botões cheios lado a lado.</dd></div></dl>
       </div>
 
       <div class="bloco" id="link" data-grupo="Componentes" data-titulo="Link">
         <h3>Link</h3>
-        <p>Sublinhado com traço na cor de destaque, ou com seta que desliza no hover.</p>
+        <p>Sublinhado que vira onda ao apontar, ou com seta que desliza.</p>
         <div class="exemplo">
           <a class="pds-link" href="#link">Ver no GitHub</a>
           <a class="pds-link-seta" href="#link">Currículo completo</a>
@@ -329,7 +685,7 @@ document.documentElement.dataset.tema = "claro";</code></pre>
 
       <div class="bloco" id="navegacao" data-grupo="Componentes" data-titulo="Navegação">
         <h3>Navegação</h3>
-        <p>Barra com a marca e os links principais.</p>
+        <p>Barra com a marca e os links principais. Sempre sem pintura.</p>
         <div class="exemplo exemplo--coluna">
           <nav class="pds-nav" aria-label="Principal">
             <a class="pds-nav__marca" href="#navegacao">Alice Oliveira</a>
@@ -346,7 +702,7 @@ document.documentElement.dataset.tema = "claro";</code></pre>
 
       <div class="bloco" id="abas" data-grupo="Componentes" data-titulo="Abas">
         <h3>Abas</h3>
-        <p>Troca entre visões do mesmo conteúdo, sem sair da página.</p>
+        <p>Troca entre visões do mesmo conteúdo, com um sublinhado. Sempre sem pintura.</p>
         <div class="exemplo exemplo--coluna">
           <div class="pds-abas" role="tablist" aria-label="Detalhes do projeto">
             <button class="pds-aba" role="tab" type="button" aria-selected="true">Visão geral</button>
@@ -361,7 +717,7 @@ document.documentElement.dataset.tema = "claro";</code></pre>
       <div class="bloco" id="campo" data-grupo="Componentes" data-titulo="Campo de texto">
         <h3>Campo de texto</h3>
         <p>Rótulo em cima, campo e texto de ajuda. Serve para <code>input</code>, <code>select</code> e <code>textarea</code>.</p>
-        <div class="exemplo exemplo--grade">
+        <div class="exemplo exemplo--grade" data-alvo="#ex-nome" data-pinturas="borda">
           <div class="pds-campo">
             <label class="pds-rotulo" for="ex-nome">Nome</label>
             <input class="pds-entrada" id="ex-nome" placeholder="Seu nome">
@@ -390,8 +746,8 @@ document.documentElement.dataset.tema = "claro";</code></pre>
 
       <div class="bloco" id="opcoes" data-grupo="Componentes" data-titulo="Opções">
         <h3>Opções</h3>
-        <p>Checkbox, radio e interruptor nativos, na cor de destaque.</p>
-        <div class="exemplo exemplo--coluna">
+        <p>Checkbox e radio nativos, com a estrela no lugar do tique, e o interruptor na cor de ação.</p>
+        <div class="exemplo exemplo--coluna" data-alvo=".pds-chave" data-pinturas="fundo" data-inicial="fundo">
           <label class="pds-opcao"><input type="checkbox" checked> Quero receber resposta</label>
           <label class="pds-opcao"><input type="radio" name="ex-contato" checked> Por e-mail</label>
           <label class="pds-opcao"><input type="radio" name="ex-contato"> Pelo LinkedIn</label>
@@ -402,8 +758,8 @@ document.documentElement.dataset.tema = "claro";</code></pre>
 
       <div class="bloco" id="alerta" data-grupo="Componentes" data-titulo="Alerta">
         <h3>Alerta</h3>
-        <p>Mensagem com barra lateral e fundo tingido. Sem modificador, é informação.</p>
-        <div class="exemplo exemplo--grade">
+        <p>Mensagem com fundo tingido na cor do estado. Sem modificador, é informação.</p>
+        <div class="exemplo exemplo--grade" data-alvo=".pds-alerta" data-pinturas="borda faixa canto suave">
           <div class="pds-alerta pds-alerta--sucesso" role="status"><strong class="pds-alerta__titulo">Mensagem enviada</strong><p>Respondo em até dois dias úteis.</p></div>
           <div class="pds-alerta pds-alerta--aviso" role="status"><strong class="pds-alerta__titulo">Em manutenção</strong><p>Alguns projetos podem ficar fora do ar hoje.</p></div>
           <div class="pds-alerta pds-alerta--erro" role="alert"><strong class="pds-alerta__titulo">Não deu certo</strong><p>Confira o e-mail e tente de novo.</p></div>
@@ -429,8 +785,8 @@ document.documentElement.dataset.tema = "claro";</code></pre>
 
       <div class="bloco" id="carregando" data-grupo="Componentes" data-titulo="Carregando">
         <h3>Carregando</h3>
-        <p>Barra de progresso, girador e blocos no lugar do conteúdo.</p>
-        <div class="exemplo exemplo--grade">
+        <p>Barra de progresso, três estrelas piscando e blocos no lugar do conteúdo. Com várias barras, <code>--pds-n</code> (0 a 9) muda o pedaço da estampa em cada uma.</p>
+        <div class="exemplo exemplo--grade" data-alvo=".pds-progresso" data-pinturas="fundo" data-inicial="fundo">
           <div class="pds-campo">
             <label class="pds-rotulo" for="ex-prog">Enviando: 65%</label>
             <progress class="pds-progresso" id="ex-prog" value="65" max="100">65%</progress>
@@ -441,7 +797,7 @@ document.documentElement.dataset.tema = "claro";</code></pre>
             <span class="pds-esqueleto"></span>
           </div>
         </div>
-        <dl class="uso"><div><dt>Use quando</dt><dd>Progresso se souber quanto falta; girador se for rápido; blocos se a forma do conteúdo for conhecida.</dd></div><div><dt>Evite quando</dt><dd>Carregar em menos de meio segundo: o girador só pisca.</dd></div></dl>
+        <dl class="uso"><div><dt>Use quando</dt><dd>Progresso se souber quanto falta; estrelas se for rápido; blocos se a forma do conteúdo for conhecida.</dd></div><div><dt>Evite quando</dt><dd>Carregar em menos de meio segundo: as estrelas só piscam.</dd></div></dl>
       </div>
 
       <div class="bloco" id="vazio" data-grupo="Componentes" data-titulo="Estado vazio">
@@ -449,7 +805,7 @@ document.documentElement.dataset.tema = "claro";</code></pre>
         <p>O que aparece quando ainda não há nada, com o próximo passo.</p>
         <div class="exemplo exemplo--coluna">
           <div class="pds-vazio">
-            <span class="pds-barras" aria-hidden="true"></span>
+            <div class="pds-fila" aria-hidden="true"><i></i><i data-pintura="fundo"></i><i></i><i></i></div>
             <strong>Nenhum projeto ainda</strong>
             <span>Quando você criar um, ele aparece aqui.</span>
             <button class="pds-botao pds-botao--pequeno" type="button">Novo projeto</button>
@@ -458,10 +814,36 @@ document.documentElement.dataset.tema = "claro";</code></pre>
         <dl class="uso"><div><dt>Use quando</dt><dd>Uma lista ou busca vier vazia.</dd></div><div><dt>Evite quando</dt><dd>For erro: aí é alerta de erro.</dd></div></dl>
       </div>
 
+      <div class="bloco" id="lista" data-grupo="Componentes" data-titulo="Lista">
+        <h3>Lista</h3>
+        <p>Uma estrela em cada item. Se o item for link, ela gira ao apontar.</p>
+        <div class="exemplo exemplo--coluna">
+          <ul class="pds-lista">
+            <li><a href="#lista"><b>Portfólio</b><span class="pds-texto-suave">React, TypeScript</span><span class="pds-lista__guia"></span><b>No ar</b></a></li>
+            <li><a href="#lista"><b>API de pedidos</b><span class="pds-texto-suave">C#/.NET</span><span class="pds-lista__guia"></span><b>Em andamento</b></a></li>
+            <li><a href="#lista"><b>Design system</b><span class="pds-texto-suave">CSS</span><span class="pds-lista__guia"></span><b>No ar</b></a></li>
+          </ul>
+        </div>
+        <dl class="uso"><div><dt>Use quando</dt><dd>Mostrar poucos itens com um nome e um detalhe: projetos, links, o que estou lendo.</dd></div><div><dt>Evite quando</dt><dd>Houver três ou mais colunas para comparar: use tabela.</dd></div></dl>
+        <p class="a11y"><strong>Acessibilidade:</strong> a estrela é só visual, o leitor de tela não a lê. Em item sem link, troque o <code>&lt;a&gt;</code> por <code>&lt;div&gt;</code>.</p>
+      </div>
+
+      <div class="bloco" id="blocos" data-grupo="Componentes" data-titulo="Blocos">
+        <h3>Blocos</h3>
+        <p>Filas de pílulas, algumas pintadas. É a assinatura do sistema. Cor, largura e recorte já variam sozinhos.</p>
+        <div class="exemplo exemplo--coluna">
+          <div class="pds-blocos" aria-hidden="true">
+            <div class="pds-fila"><i data-pintura="fundo"></i><i></i><i data-pintura="fundo"></i><i data-pintura="fundo"></i><i></i></div>
+            <div class="pds-fila"><i></i><i data-pintura="fundo"></i><i></i><i data-pintura="fundo"></i><i data-pintura="fundo"></i></div>
+          </div>
+        </div>
+        <dl class="uso"><div><dt>Use quando</dt><dd>A abertura da página estiver com fundo liso, ou sobrar um espaço vazio.</dd></div><div><dt>Evite quando</dt><dd>A página já tiver fundo pintado: <code>canto</code>, <code>descida</code> ou <code>estampado</code>.</dd></div></dl>
+      </div>
+
       <div class="bloco" id="cartao" data-grupo="Componentes" data-titulo="Cartão">
         <h3>Cartão</h3>
-        <p>Sem borda e sem sombra. No hover ganha fundo e o título fica na cor de destaque.</p>
-        <div class="exemplo exemplo--coluna">
+        <p>Caixa bem arredondada, com contorno claro. Se for link, o título muda de cor ao apontar.</p>
+        <div class="exemplo exemplo--coluna" data-alvo=".pds-cartao" data-pinturas="borda faixa canto lado suave" data-inicial="canto">
           <a class="pds-cartao" href="#cartao">
             <h3 class="pds-cartao__titulo">Encurtador de links</h3>
             <p class="pds-texto-suave">API em .NET com painel em React para criar e acompanhar links curtos.</p>
@@ -469,12 +851,56 @@ document.documentElement.dataset.tema = "claro";</code></pre>
             <span class="pds-etiqueta pds-etiqueta--magenta">C#/.NET</span>
           </a>
         </div>
-        <dl class="uso"><div><dt>Use quando</dt><dd>Uma lista de itens clicáveis: projetos, experiências, posts.</dd></div><div><dt>Evite quando</dt><dd>O cartão não levar a lugar nenhum: use <code>.pds-cartao--fixo</code> ou só texto.</dd></div></dl>
+        <dl class="uso"><div><dt>Use quando</dt><dd>Agrupar um conteúdo que se lê junto: um projeto, um resumo, um formulário.</dd></div><div><dt>Evite quando</dt><dd>For um cartão dentro de outro: separe com espaço ou com uma lista.</dd></div></dl>
+      </div>
+
+      <div class="bloco" id="nota" data-grupo="Componentes" data-titulo="Nota">
+        <h3>Nota</h3>
+        <p>De 0 a 5 estrelas. Meia estrela vale: <code>--pds-nota: 3.5</code>. Só mostra a nota, não serve para escolher.</p>
+        <div class="exemplo exemplo--coluna">
+          <ul class="pds-lista">
+            <li><div><b>Kubernetes</b><span class="pds-texto-suave">estudando</span><span class="pds-lista__guia"></span><span class="pds-nota" role="img" aria-label="3 de 5" style="--pds-nota: 3"></span></div></li>
+            <li><div><b>System design</b><span class="pds-texto-suave">revisando</span><span class="pds-lista__guia"></span><span class="pds-nota" role="img" aria-label="4,5 de 5" style="--pds-nota: 4.5"></span></div></li>
+          </ul>
+        </div>
+        <dl class="uso"><div><dt>Use quando</dt><dd>Mostrar a nota de um livro, jogo ou série, ou o nível em um assunto.</dd></div><div><dt>Evite quando</dt><dd>For uma porcentagem exata: use progresso.</dd></div></dl>
+        <p class="a11y"><strong>Acessibilidade:</strong> <code>role="img"</code> e a nota escrita em <code>aria-label</code>.</p>
+      </div>
+
+      <div class="bloco" id="passos" data-grupo="Componentes" data-titulo="Passos">
+        <h3>Passos</h3>
+        <p>Pontinhos de galeria ou de etapas. O atual vira estrela.</p>
+        <div class="exemplo">
+          <div class="pds-passos" role="group" aria-label="Fotos">
+            <button type="button" aria-label="Foto 1"></button>
+            <button type="button" aria-label="Foto 2" aria-current="true"></button>
+            <button type="button" aria-label="Foto 3"></button>
+            <button type="button" aria-label="Foto 4"></button>
+          </div>
+        </div>
+        <dl class="uso"><div><dt>Use quando</dt><dd>Houver poucas telas em sequência: galeria, apresentação, cadastro em etapas.</dd></div><div><dt>Evite quando</dt><dd>Passar de uns 7 itens: escreva "3 de 12".</dd></div></dl>
+        <p class="a11y"><strong>Acessibilidade:</strong> cada botão tem <code>aria-label</code>, e o atual leva <code>aria-current</code>. Mover a marca é com o seu JavaScript.</p>
+      </div>
+
+      <div class="bloco" id="festa" data-grupo="Componentes" data-titulo="Deu certo">
+        <h3>Deu certo</h3>
+        <p>Estrelinhas saltam do botão quando algo dá certo. É a única peça com JavaScript: o arquivo <code>por-do-sol.js</code>.</p>
+        <div class="exemplo">
+          <button class="pds-botao" type="button" id="ex-festa">Concluir tarefa</button>
+        </div>
+        <pre class="pds-bloco-codigo" style="margin-top:1.25rem"><code>import { festejar } from "./por-do-sol.js";
+
+botao.addEventListener("click", async () =&gt; {
+  await concluir();
+  festejar(botao);   // só depois de dar certo
+});</code></pre>
+        <dl class="uso"><div><dt>Use quando</dt><dd>A pessoa concluir, copiar ou enviar algo.</dd></div><div><dt>Evite quando</dt><dd>For um clique comum, como abrir um menu, ou antes de saber se deu certo.</dd></div></dl>
+        <p class="a11y"><strong>Acessibilidade:</strong> diga o resultado em texto também, em um alerta com <code>role="status"</code>.</p>
       </div>
 
       <div class="bloco" id="etiqueta" data-grupo="Componentes" data-titulo="Etiqueta">
         <h3>Etiqueta</h3>
-        <p>Tecnologias e categorias. Alterne as quatro cores, como as barras da capa.</p>
+        <p>Tecnologias e categorias. Alterne as quatro cores.</p>
         <div class="exemplo">
           <span class="pds-etiqueta pds-etiqueta--coral">React</span>
           <span class="pds-etiqueta pds-etiqueta--roxo">TypeScript</span>
@@ -486,7 +912,7 @@ document.documentElement.dataset.tema = "claro";</code></pre>
 
       <div class="bloco" id="tabela" data-grupo="Componentes" data-titulo="Tabela">
         <h3>Tabela</h3>
-        <p>Sem grade, com uma linha entre os itens. Rola para o lado em telas estreitas.</p>
+        <p>Sem grade, com uma linha clara entre os itens. Rola para o lado em telas estreitas.</p>
         <div class="exemplo exemplo--coluna">
           <div class="pds-tabela-rolagem">
             <table class="pds-tabela">
@@ -553,7 +979,7 @@ document.documentElement.dataset.tema = "claro";</code></pre>
     </section>
 
     <footer class="rodape">
-      Feito por Alice Oliveira, a partir da capa do LinkedIn. <a class="pds-link" href="https://aliceoq.github.io">Ver o portfólio</a>
+      Feito por Alice Oliveira. <a class="pds-link" href="https://aliceoq.github.io">Ver o portfólio</a>
     </footer>
   </main>
 </div>
@@ -569,8 +995,10 @@ document.documentElement.dataset.tema = "claro";</code></pre>
   /* ---------- Copiar ---------- */
   const aviso = $("#aviso-copia");
   let tempoAviso;
-  async function copiar(texto, mensagem = "Copiado") {
-    try { await navigator.clipboard.writeText(texto); }
+  // o módulo não carrega se a página for aberta direto do disco; aí só não tem festa
+  const festejar = botao => import("./por-do-sol.js").then(m => m.festejar(botao)).catch(() => {});
+  async function copiar(texto, mensagem = "Copiado", botao) {
+    try { await navigator.clipboard.writeText(texto); if (botao) festejar(botao); }
     catch { mensagem = "Não deu para copiar aqui"; }
     aviso.textContent = mensagem;
     aviso.classList.add("visivel");
@@ -587,6 +1015,32 @@ document.documentElement.dataset.tema = "claro";</code></pre>
     }));
   }
 
+  /* ---------- Fichas: um grupo de botões, um escolhido ---------- */
+  function escolher(grupo, inicial, aoEscolher) {
+    const usar = v => { $$("button", grupo).forEach(b => b.setAttribute("aria-pressed", b.dataset.v === v)); aoEscolher(v); };
+    grupo.addEventListener("click", e => { const b = e.target.closest("button"); if (b) usar(b.dataset.v); });
+    usar(inicial);
+  }
+
+  /* ---------- Vestir a página: estampa e cor do botão ---------- */
+  function vestir(chave, valor) {
+    raiz.dataset[chave] = valor;
+    $$(`.bola[data-${chave}], .pano[data-${chave}]`).forEach(b => b.setAttribute("aria-pressed", b.dataset[chave] === valor));
+  }
+  document.addEventListener("click", e => {
+    const b = e.target.closest(".bola, .pano");
+    if (b) vestir(b.dataset.estampa ? "estampa" : "acao", b.dataset.estampa || b.dataset.acao);
+  });
+  vestir("estampa", raiz.dataset.estampa);
+  vestir("acao", raiz.dataset.acao);
+
+  /* ---------- Fundo da página ---------- */
+  escolher($("#fichas-fundo"), "canto", v => {
+    v ? $("#demo-fundo").dataset.fundo = v : $("#demo-fundo").removeAttribute("data-fundo");
+    $(".demo-fundo").scrollTop = 0;
+    $("#codigo-fundo").textContent = `<html${v ? ` data-fundo="${v}"` : ""}>\n<body>\n  <div class="pds-folha">…</div>\n</body>`;
+  });
+
   /* ---------- Exemplo + Código: o código é lido do próprio exemplo ---------- */
   function codigoDo(exemplo) {
     const linhas = exemplo.innerHTML.replace(/=""/g, "").split("\n");
@@ -596,8 +1050,9 @@ document.documentElement.dataset.tema = "claro";</code></pre>
     return linhas.map(l => l.slice(recuo)).join("\n");
   }
 
+  const nomePintura = { "": "Simples", borda: "Borda", fundo: "Pintado", faixa: "Faixa", canto: "Canto", lado: "Lado", suave: "Clarinho" };
   $$(".bloco .exemplo").forEach(exemplo => {
-    const codigo = codigoDo(exemplo);
+    let codigo = codigoDo(exemplo);
     const caixa = document.createElement("div");
     caixa.className = "caixa";
     caixa.innerHTML = `
@@ -614,15 +1069,46 @@ document.documentElement.dataset.tema = "claro";</code></pre>
     $("code", pre).textContent = codigo;
     caixa.insertBefore(exemplo, pre);
     ligarAbas($(".caixa__barra .pds-abas", caixa), i => { exemplo.hidden = i === 1; pre.hidden = i === 0; });
-    $(".caixa__barra > .pds-botao", caixa).addEventListener("click", () => copiar(codigo, "Código copiado"));
+    $(".caixa__barra > .pds-botao", caixa).addEventListener("click", e => copiar(codigo, "Código copiado", e.currentTarget));
     $$(".pds-abas", exemplo).forEach(l => ligarAbas(l)); // as abas de demonstração também trocam
+
+    // opções de pintura: trocam o exemplo e o código juntos
+    const { alvo, pinturas, inicial = "" } = exemplo.dataset;
+    if (!alvo) return;
+    const fichas = document.createElement("div");
+    fichas.className = "fichas";
+    fichas.setAttribute("role", "group");
+    fichas.setAttribute("aria-label", "Pintura do exemplo");
+    fichas.innerHTML = ["", ...pinturas.split(" ")].map(p => `<button type="button" data-v="${p}">${nomePintura[p]}</button>`).join("");
+    caixa.append(fichas);
+    escolher(fichas, inicial, p => {
+      $$(alvo, exemplo).forEach(el => p ? el.dataset.pintura = p : el.removeAttribute("data-pintura"));
+      codigo = $("code", pre).textContent = codigoDo(exemplo);
+    });
+  });
+
+  /* ---------- Passos e Deu certo ---------- */
+  document.addEventListener("click", e => {
+    const passo = e.target.closest(".pds-passos > button");
+    if (passo) {
+      $$("button", passo.parentElement).forEach(b => b.removeAttribute("aria-current"));
+      passo.setAttribute("aria-current", "true");
+    }
+    const festa = e.target.closest("#ex-festa");
+    if (festa) festejar(festa);
   });
 
   /* ---------- Começar ---------- */
   const passos = $(".passos");
   const paineis = $$(".painel", passos);
   ligarAbas($(".pds-abas", passos), i => paineis.forEach((p, j) => p.hidden = i !== j));
-  $("[data-copiar-painel]").addEventListener("click", () => copiar(paineis.find(p => !p.hidden).textContent));
+  $("[data-copiar-painel]").addEventListener("click", e => copiar(paineis.find(p => !p.hidden).textContent, "Copiado", e.currentTarget));
+
+  /* ---------- Prompts de estampa ---------- */
+  const prompts = $("[data-prompts]");
+  const textos = $$(".prompt", prompts);
+  ligarAbas($(".pds-abas", prompts), i => textos.forEach((p, j) => p.hidden = i !== j));
+  $(".pds-botao", prompts).addEventListener("click", e => copiar(textos.find(p => !p.hidden).textContent, "Prompt copiado", e.currentTarget));
 
   /* ---------- IA ---------- */
   $("#copiar-ia").addEventListener("click", async () => {
@@ -630,7 +1116,7 @@ document.documentElement.dataset.tema = "claro";</code></pre>
       const resposta = await fetch("DESIGN.md");
       if (!resposta.ok) throw new Error();
       const md = await resposta.text();
-      copiar("Use o design system Pôr do sol neste projeto. Siga estas regras:\n\n" + md, "Regras copiadas. Cole no prompt.");
+      copiar("Use o design system Pôr do sol neste projeto. Siga estas regras:\n\n" + md, "Regras copiadas. Cole no prompt.", $("#copiar-ia"));
     } catch {
       aviso.textContent = "Abra a página por um servidor para copiar o DESIGN.md";
       aviso.classList.add("visivel");
@@ -646,8 +1132,8 @@ document.documentElement.dataset.tema = "claro";</code></pre>
   };
   const contraste = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
   const grupos = {
-    "cores-tema": [["fundo", "Fundo"], ["superficie", "Superfície"], ["borda", "Borda"], ["borda-campo", "Contorno de campo"],
-                   ["texto", "Texto"], ["texto-suave", "Texto suave"], ["destaque", "Destaque"], ["sobre-destaque", "Texto no destaque"]],
+    "cores-tema": [["fundo", "Fundo"], ["superficie", "Superfície"], ["borda", "Contorno de caixa"], ["borda-campo", "Contorno de campo"], ["papel", "Papel da estampa"],
+                   ["texto", "Texto"], ["texto-suave", "Texto suave"], ["destaque", "Destaque"], ["sobre-destaque", "Texto no destaque"], ["acao", "Botão"], ["sobre-acao", "Texto no botão"]],
     "cores-status": [["sucesso", "Sucesso"], ["aviso", "Aviso"], ["erro", "Erro"], ["info", "Info"]],
     "cores-paleta": [["pessego", "Pêssego"], ["salmao", "Salmão"], ["rosa", "Rosa"], ["lilas", "Lilás"], ["coral", "Coral"], ["roxo", "Roxo"], ["amarelo", "Amarelo"], ["magenta", "Magenta"]],
   };
@@ -659,8 +1145,8 @@ document.documentElement.dataset.tema = "claro";</code></pre>
       $("#" + id).innerHTML = nomes.map(([n, nome]) => {
         const hex = valor(n);
         let nota = "";
-        if (/^#[0-9A-F]{6}$/.test(hex) && !["fundo", "superficie", "borda"].includes(n)) {
-          const r = contraste(hex, n === "sobre-destaque" ? valor("destaque") : fundo);
+        if (/^#[0-9A-F]{6}$/.test(hex) && !["fundo", "superficie", "borda", "papel", "acao"].includes(n)) {
+          const r = contraste(hex, n.startsWith("sobre-") ? valor(n.slice(6)) : fundo);
           const minimo = n === "borda-campo" ? 3 : 4.5;
           nota = ` · ${r.toFixed(1).replace(".", ",")}:1${id !== "cores-paleta" && r >= minimo ? " ✓" : ""}`;
         }
@@ -683,12 +1169,19 @@ document.documentElement.dataset.tema = "claro";</code></pre>
   }).join("");
 
   /* ---------- Tema ---------- */
-  $("#tema").addEventListener("click", () => {
+  $("#tema").addEventListener("click", async e => {
     const atual = raiz.dataset.tema || (matchMedia("(prefers-color-scheme: light)").matches ? "claro" : "escuro");
-    raiz.dataset.tema = atual === "claro" ? "escuro" : "claro";
+    const trocar = () => { raiz.dataset.tema = atual === "claro" ? "escuro" : "claro"; };
+    if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return trocar();
+    // a cor nova se abre a partir do botão
+    const b = e.currentTarget.getBoundingClientRect();
+    raiz.style.setProperty("--pds-x", b.x + b.width / 2 + "px");
+    raiz.style.setProperty("--pds-y", b.y + b.height / 2 + "px");
+    raiz.dataset.pdsAbre = "";
+    try { await document.startViewTransition(trocar).finished; } finally { delete raiz.dataset.pdsAbre; }
   });
   // redesenha os valores sempre que o tema mudar, venha a mudança de onde vier
-  new MutationObserver(desenharCores).observe(raiz, { attributes: true, attributeFilter: ["data-tema"] });
+  new MutationObserver(desenharCores).observe(raiz, { attributes: true, attributeFilter: ["data-tema", "data-acao"] });
   matchMedia("(prefers-color-scheme: light)").addEventListener("change", desenharCores);
   desenharCores();
 

@@ -4,134 +4,244 @@ Cole este arquivo (ou o link para ele) no prompt quando pedir para a IA criar ou
 A IA deve seguir estas regras e usar `por-do-sol.css` em vez de inventar estilos.
 
 ## A ideia em uma frase
-**Minimalista com uma assinatura colorida.** Fundo liso, uma cor de destaque, tipografia leve. As cores da capa
-do LinkedIn aparecem em um lugar só: as barras de "código" abstratas no canto do hero.
+**Componentes simples, com aquarela onde você quiser.** Um meio-termo entre o minimalista e o divertido: caixas e
+botões bem arredondados, contorno claro, uma estampa por projeto e movimentos pequenos.
 
-## Origem
-A capa do LinkedIn da Alice (`capas/capa-codigo-por-do-sol.png`): um degradê de pôr do sol
-(pêssego → salmão → rosa → lilás), uma grade de pontos e linhas de "código" feitas de barras coloridas
-arredondadas, que somem para a esquerda.
+## Escolhas de cada projeto
+Só estas quatro coisas mudam de um projeto para o outro. Tudo vai no `<html>`:
+
+```html
+<html lang="pt-BR" data-acao="lilas" data-fundo="canto">
+```
+
+| Escolha | Como | Opções |
+|---|---|---|
+| Estampa | importar **um** `estampa-<nome>.css` | `codigo`, `janelas`, `ramos`, `leques`, `estrelas`, `listras`, `retalhos`, `xadrez`, `jardim`, `arcos`, `folhas`, `ondas`, `bolhas`, `azulejo` |
+| Cor do botão | `data-acao` | `pessego` (padrão), `rosa`, `lilas`, `amarelo` |
+| Fundo da página | `data-fundo` | sem o atributo é liso; `suave`, `canto`, `descida`, `estampado` |
+| Peças pintadas | `data-pintura` em uma ou duas peças por tela | veja abaixo |
+
+Se a pessoa não disser a estampa, use `codigo` em projeto de programação e `estrelas` nos outros, e avise qual usou.
 
 ## Como instalar
-- **HTML:** copie `por-do-sol.css` e a pasta `assets/` para o projeto, e coloque `<link rel="stylesheet" href="por-do-sol.css">`.
-- **React (Vite/CRA/Next):** copie os mesmos arquivos para `src/` e faça `import "./por-do-sol.css";` no ponto de entrada.
-- **Tailwind v4:** copie também `tailwind.css` e importe ele no lugar do CSS principal. As cores viram classes: `bg-fundo`, `bg-superficie`, `text-texto`, `text-texto-suave`, `text-destaque`, `border-borda`.
-- **Fonte:** Inter (300, 400, 500, 600 e 700), pelo Google Fonts ou instalada no projeto.
-- **Tema:** segue o sistema. Para forçar, use `<html data-tema="escuro">` ou `"claro"`. Um botão de tema só precisa trocar esse atributo.
+1. Copie `por-do-sol.css`, a pasta `assets/`, o `estampa-<nome>.css` escolhido e as imagens `estampas/<nome>*.webp`
+   (10 arquivos). **Os dois CSS ficam na mesma pasta**, ao lado de `estampas/`.
+2. Importe nesta ordem, antes do CSS do projeto:
+   - **HTML:** `<link rel="stylesheet" href="por-do-sol.css">` e `<link rel="stylesheet" href="estampa-codigo.css">`
+   - **React:** `import "./por-do-sol.css"; import "./estampa-codigo.css";`
+   - **Tailwind v4:** copie também `tailwind.css`, troque nele a estampa e importe no lugar de `"tailwindcss"`. As cores viram classes: `bg-fundo`, `bg-superficie`, `bg-acao`, `text-sobre-acao`, `text-texto`, `text-texto-suave`, `text-destaque`, `border-borda`.
+3. **Fontes**, pelo Google Fonts: `https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&family=Bagel+Fat+One&display=swap`
+4. **Tema:** segue o sistema. Para forçar, `data-tema="escuro"` ou `"claro"` no `<html>`. A estampa troca junto.
+5. Envolva o conteúdo da página com `<div class="pds-folha">`. Os fundos `canto`, `descida` e `estampado` precisam dela. No `canto`, deixe os textos da abertura com até `30rem` de largura.
+
+## Pintura
+O mesmo atributo em todo componente. Sem ele, a peça é simples, e a maioria deve ficar assim.
+
+| `data-pintura` | O que faz | Onde usar |
+|---|---|---|
+| `borda` | moldura pintada | a caixa mais importante, `.pds-cartao`, `.pds-alerta`, `.pds-botao`, `.pds-entrada` |
+| `faixa` | tira no topo | `.pds-cartao`, `.pds-alerta` |
+| `canto` | motivos inteiros que rareiam | `.pds-cartao` com pouco texto (número, resumo), `.pds-alerta` |
+| `lado` | some para a esquerda | `.pds-cartao` largo |
+| `suave` | bem clarinha, embaixo do texto | `.pds-cartao`, `.pds-alerta` |
+| `fundo` | preenche tudo | **só peça sem texto:** bloco, `.pds-progresso`, `.pds-chave` |
+
+Ajustes finos por `style`: `--pds-moldura` (largura da borda), `--pds-faixa` (altura da tira), `--pds-recorte`
+(qual pedaço aparece, ex.: `40px 90px`), `--pds-n` (0 a 9, o pedaço de cada barra de progresso).
+
+Nunca pinte abas nem navegação.
+
+## Faça e não faça
+| Assunto | Faça | Não faça |
+|---|---|---|
+| Tamanho | Deixe a estampa no tamanho dela, a partir de 240px. Peça pequena mostra um recorte. | Encolher com `background-size` para caber mais desenho. |
+| Quantas estampas | Uma por projeto. | Misturar estampas na mesma tela. |
+| Quantas peças | Uma ou duas pintadas por tela. | Pintar tudo. |
+| Fundo e peças | Com fundo pintado, cartões simples. Com fundo liso, uma ou duas peças pintadas, ou blocos na abertura. | Fundo `estampado` com molduras e blocos por cima. |
+| Texto | Embaixo da pintura, só no `suave`. | Escrever direto sobre a estampa cheia. |
+| Versões | Completa para barra, moldura, faixa e bloco. Esparsa para canto, topo e rodapé. O CSS já escolhe. | Cortar a completa em um canto, ou fazer ela sumir com máscara. |
+| Contorno | Claro (`--pds-borda`) em caixa e moldura. Escuro (`--pds-borda-campo`) no campo, na chave e no botão de contorno. | Linha escura em cartão. |
+| Fonte gordinha | `.pds-nome` no nome da pessoa ou do projeto, uma vez por página. | Usar em título de seção, cartão ou botão. |
+| Botão | Pílula lisa, um cheio por tela. | Dois cheios lado a lado, degradê, sombra colorida. |
+| Abas | Sublinhado na cor de destaque. | Pílula ou pintura. |
+| Blocos | As quatro cores alternando. | Uma cor só. |
+| Estrelas | Só onde dizem algo: item de lista, opção marcada, nota, passo atual, carregando, e `festejar()` quando algo dá certo. | Símbolos como ₊‧.°.⋆ em título, divisor, menu, rodapé, estado vazio ou ponta de progresso. |
+| Listas | A estrela de `.pds-lista`, igual em todos os itens. | Emoji no lugar da estrela. |
+| Tema escuro | A versão da noite de cada estampa. | Usar a clara no escuro, ou escurecer com filtro. |
+| Movimento | Responde a um gesto ou à entrada, menos de 1 segundo, uma vez. | Animação em laço (só `.pds-carregando` e `.pds-esqueleto` podem). |
+| Som | | Nunca. |
+| Mascote | | Nunca. |
+| Estado | Cor com o texto do estado. | Só a cor. |
+
+## Outras regras
+1. **Sem clichês de template:** nada de rótulo em MAIÚSCULAS espaçadas acima do título, brilho, vidro fosco, degradê em texto, barra colorida na lateral de cartão ou emoji decorando título.
+2. **Fundo nunca branco puro (#FFF).** Use `--pds-fundo` na página e `--pds-superficie` nas caixas.
+3. **Contraste:** texto só nas combinações da tabela de cores. As cores da paleta não servem para texto.
+4. **Imagem é decoração:** peça só decorativa leva `aria-hidden="true"`, e nenhuma estampa carrega informação.
+5. **Menos movimento:** o CSS já respeita `prefers-reduced-motion`. Animação nova precisa respeitar também. `data-movimento="nao"` desliga em um trecho.
+6. **Uma estrela só:** use `--pds-estrela` como `mask`, com a cor em `background`. Não use ⋆, ✮ ou ★ como letra, porque mudam em cada aparelho. Sempre escondida do leitor de tela, com o sentido também em texto.
 
 ## Tokens (use sempre a variável, nunca o hex)
 | Para quê | Variável | Escuro | Claro |
 |---|---|---|---|
-| Fundo da página | `--pds-fundo` | ameixa escura #150E20 | lilás-rosado #F6ECF6 |
-| Hover de cartão, blocos | `--pds-superficie` | #221833 | #EEDFF3 |
-| Linhas e contornos | `--pds-borda` | #352A4A | #DCC6E8 |
+| Fundo da página | `--pds-fundo` | #150E20 | #F6ECF6 |
+| Cartões e campos | `--pds-superficie` | #221833 | #FDF8FD |
+| Contorno de caixa, linhas | `--pds-borda` | #352A4A | #EADBF0 |
+| Contorno de campo | `--pds-borda-campo` | #7A68A0 | #8E76AA |
 | Texto | `--pds-texto` | #F7EEFA | #2A1A3E |
 | Texto secundário | `--pds-texto-suave` | #CDBCDF | #5E4A73 |
-| **A** cor de destaque | `--pds-destaque` | rosa #F5A0C3 | magenta #A3306E |
+| Destaque: link, aba, estrela | `--pds-destaque` | #F5A0C3 | #A3306E |
 | Texto sobre o destaque | `--pds-sobre-destaque` | #150E20 | #FFFFFF |
-| Contorno de campos de formulário | `--pds-borda-campo` | #7A68A0 | #8E76AA |
-| Status: deu certo | `--pds-sucesso` | verde-água #7FD8B5 | #166347 |
-| Status: atenção | `--pds-aviso` | pêssego #FFCD8C | #8A4B0E |
-| Status: erro | `--pds-erro` | coral #FF8FA2 | #A3283F |
-| Status: informação | `--pds-info` | lilás #B89BF5 | #5E3DB0 |
-| Decoração apenas | `--pds-pessego`, `--pds-salmao`, `--pds-rosa`, `--pds-lilas`, `--pds-coral`, `--pds-roxo`, `--pds-amarelo`, `--pds-magenta` | | |
-| Fonte, tamanhos, espaços, raio | `--pds-fonte`, `--pds-tam-*`, `--pds-esp-1…8`, `--pds-raio` (8px), `--pds-raio-p` (6px) | | |
-
-Todas as combinações de texto acima passam no WCAG AA nos dois temas, inclusive as cores de status sobre o fundo
-do alerta. `--pds-borda-campo` passa 3:1, o mínimo para contorno de componente. As cores "cruas" **não** passam
-como texto: use-as só em decoração. Status só aparece para comunicar estado, nunca como enfeite.
+| Botão e peça ligada | `--pds-acao` | cor de `data-acao` | igual |
+| Texto no botão | `--pds-sobre-acao` | #2A1A3E | igual |
+| Papel atrás da estampa | `--pds-papel` | #2A1C46 | #FFFDF8 |
+| Deu certo | `--pds-sucesso`, `--pds-sucesso-fundo` | #7FD8B5 | #166347 |
+| Atenção | `--pds-aviso`, `--pds-aviso-fundo` | #FFCD8C | #8A4B0E |
+| Erro | `--pds-erro`, `--pds-erro-fundo` | #FF8FA2 | #A3283F |
+| Informação | `--pds-info`, `--pds-info-fundo` | #B89BF5 | #5E3DB0 |
+| Só decoração | `--pds-pessego`, `--pds-salmao`, `--pds-rosa`, `--pds-lilas`, `--pds-coral`, `--pds-roxo`, `--pds-amarelo`, `--pds-magenta` | | |
+| Forma | `--pds-raio-pilula` (botão, campo, etiqueta), `--pds-raio` 26px (caixas), `--pds-raio-p` 10px | | |
+| Fonte, tamanhos, espaços | `--pds-fonte`, `--pds-fonte-nome`, `--pds-tam-*`, `--pds-esp-1…8` | | |
+| Movimento | `--pds-mola`, `--pds-desliza` | | |
 
 ## Classes
 | Classe | O que é |
 |---|---|
-| `.pds-codigo` | **A assinatura.** Barras de código no canto superior direito de um bloco, sumindo para a esquerda. Use no hero, uma vez. |
-| `.pds-barras` | As mesmas barras como bloco solto (vazio, `aria-hidden="true"`), para ocupar um espaço vazio do layout. Use no lugar de `.pds-codigo`, não junto. |
-| `.pds-secao` | Título de seção: pequeno, peso 500, na cor de destaque (ex.: "Sobre", "Experiência") |
-| `.pds-destaque`, `.pds-texto-suave` | Cor de destaque / texto secundário |
-| `.pds-link` | Link sublinhado com traço na cor de destaque |
-| `.pds-link-seta` | Link com "→" que desliza no hover (ex.: "Currículo completo") |
-| `.pds-botao`, `.pds-botao--contorno`, `.pds-botao--pequeno` | Botão liso na cor de destaque, ou com contorno. Um principal por tela. `disabled` já tem estilo. |
-| `.pds-cartao` (+ `.pds-cartao__titulo`) | Cartão sem borda e sem sombra. No hover ganha fundo e o título ganha a cor de destaque. `.pds-cartao--fixo` deixa o fundo sempre visível. |
-| `.pds-etiqueta` + `--coral` `--roxo` `--magenta` `--pessego` | Etiquetas de tecnologia. Alterne as cores, como as barras da capa. |
-| `.pds-divisor` | Linha de 1px |
-
-### Aplicação
-| Classe | O que é |
-|---|---|
-| `.pds-nav` (+ `__marca`, `__links`, `__link`) | Barra de navegação com linha embaixo. Marque a página atual com `aria-current="page"`. |
-| `.pds-abas` + `.pds-aba` | Abas com sublinhado na cor de destaque. Use `role="tablist"`, `role="tab"` e `aria-selected`. |
-| `.pds-campo` (+ `.pds-rotulo`, `.pds-ajuda`) | Grupo de rótulo, campo e texto de ajuda. `.pds-campo--erro` pinta o campo e a ajuda de erro. |
-| `.pds-entrada` | Para `<input>`, `<textarea>` e `<select>`. Também aceita `aria-invalid="true"`. |
-| `.pds-opcao` | Rótulo de checkbox ou radio nativo, na cor de destaque |
-| `.pds-chave` | Interruptor: `<input type="checkbox" role="switch" class="pds-chave">` |
-| `.pds-alerta` + `--sucesso` `--aviso` `--erro` (padrão: info) | Aviso com barra lateral e fundo tingido. `.pds-alerta__titulo` para a primeira linha. Use `role="status"`. |
-| `.pds-status` + `--sucesso` `--aviso` `--erro` `--info` | Bolinha + texto, para estado de projeto ou de item ("No ar", "Em andamento") |
-| `.pds-progresso` | Para `<progress>` |
-| `.pds-carregando`, `.pds-esqueleto` | Girador e bloco de carregamento. O girador leva um texto só para leitor de tela. |
-| `.pds-vazio` | Estado vazio com borda tracejada. Pode levar `.pds-barras` pequenas como ilustração. |
-| `.pds-tabela` (dentro de `.pds-tabela-rolagem`) | Tabela sem grade, com linha embaixo de cada item e hover na superfície |
-| `.pds-bloco-codigo` | `<pre>` para trechos de código |
+| `.pds-folha` | Coluna do conteúdo. Envolve a página. |
+| `.pds-nome` | O nome grande, na fonte gordinha. Com cada letra em `<span aria-hidden="true">` (e `aria-label` no título), elas pulam ao apontar. |
+| `.pds-blocos` > `.pds-fila` > `<i>` | A assinatura: filas de pílulas. Cor, largura e recorte variam sozinhos; ponha `data-pintura="fundo"` em umas duas de cada três. Sempre com `aria-hidden="true"`. |
+| `.pds-lista` (+ `.pds-lista__guia`) | Lista com estrela que gira. Em cada `<li>`, um `<a>` (ou `<div>`) com nome em `<b>`, detalhe, guia pontilhada e valor. |
+| `.pds-botao`, `--contorno`, `--pequeno` | Pílula lisa, ou com contorno. `disabled` já tem estilo. A estrela que aparece ao apontar já vem pronta: não escreva outra. Respiro dos lados em `--pds-lado`, não em `padding`. |
+| `.pds-link`, `.pds-link-seta` | Link sublinhado, com traço que vira onda ao apontar; link com "→" que desliza. Se trocar `--pds-destaque`, troque também a cor dentro de `--pds-onda`. |
+| `.pds-cartao` (+ `__titulo`) | Caixa com contorno claro. Se for `<a>`, o título muda de cor ao apontar. |
+| `.pds-secao` | Título de seção pequeno, na cor de destaque |
+| `.pds-destaque`, `.pds-texto-suave` | Cor de destaque; texto secundário |
+| `.pds-etiqueta` + `--coral` `--roxo` `--magenta` `--pessego` | Etiqueta curta. Alterne as cores. |
+| `.pds-nav` (+ `__marca`, `__links`, `__link`) | Navegação. Marque a página atual com `aria-current="page"`. |
+| `.pds-abas` + `.pds-aba` | Abas com sublinhado. Use `role="tablist"`, `role="tab"` e `aria-selected`. |
+| `.pds-campo` (+ `.pds-rotulo`, `.pds-ajuda`) | Rótulo, campo e ajuda. `.pds-campo--erro` pinta de erro. |
+| `.pds-entrada` | Para `<input>`, `<textarea>` e `<select>`. Aceita `aria-invalid="true"`. |
+| `.pds-opcao` | Rótulo de checkbox ou radio nativo. Marcado, mostra uma estrela. |
+| `.pds-chave` | `<input type="checkbox" role="switch" class="pds-chave">` |
+| `.pds-alerta` + `--sucesso` `--aviso` `--erro` (padrão: info) | Aviso com fundo tingido. `.pds-alerta__titulo` na primeira linha, e `role="status"`. |
+| `.pds-status` + `--sucesso` `--aviso` `--erro` `--info` | Bolinha e texto do estado |
+| `.pds-progresso` | Para `<progress>`. Combina com `data-pintura="fundo"`. |
+| `.pds-carregando`, `.pds-esqueleto` | Três estrelas piscando (tamanho pelo `font-size`) e bloco no lugar do conteúdo. As estrelas levam `role="status"` e um texto para leitor de tela. |
+| `.pds-nota` | Nota de 0 a 5: `<span class="pds-nota" role="img" aria-label="4 de 5" style="--pds-nota: 4"></span>`. Só mostra, não é para escolher. |
+| `.pds-passos` | Pontinhos de galeria ou etapas, com um `<button aria-label="Foto 1">` vazio para cada. O atual leva `aria-current="true"` e vira estrela. |
+| `festejar(elemento)` | Do `por-do-sol.js`: estrelinhas saltam do elemento. Chame só depois que algo deu certo, e avise em texto também. |
+| `.pds-vazio` | Estado vazio. Pode levar uma `.pds-fila` de blocos como ilustração. |
+| `.pds-tabela` (dentro de `.pds-tabela-rolagem`) | Tabela com linhas claras |
+| `.pds-bloco-codigo`, `<kbd>` | Trecho de código; tecla |
 | `.pds-avatar` | Círculo com iniciais ou `<img>` |
 | `.pds-dialogo` (+ `__acoes`) | Para `<dialog>`, aberto com `showModal()` |
-| `[data-pds-dica="..."]` | Dica no hover e no foco. Repita o texto em `aria-label`. |
-| `<kbd>` | Já vem estilizado (atalhos de teclado) |
-| `.pds-apenas-leitor` | Esconde o texto na tela, mas mantém para leitor de tela |
-| `.pds-pontos` | Grade de pontos discreta (opcional) |
-| `.pds-capa` | Painel com o degradê, igual à capa. Peça de destaque opcional, **no máximo um por página**, vazio e com `aria-hidden="true"` |
+| `[data-pds-dica="..."]` | Dica ao apontar e no foco. Repita o texto em `aria-label`. |
+| `.pds-divisor`, `.pds-apenas-leitor` | Linha clara; texto só para leitor de tela |
 
-## Regras (siga sempre)
-1. **Minimalismo primeiro.** Fundo liso. Nada de brilhos, glassmorphism, sombras coloridas ou cartões que "pulam" no hover.
-2. **Uma cor de destaque:** `--pds-destaque` (rosa no escuro, magenta no claro: a família rosa da capa nos dois temas) em títulos de seção, links, botão e hover. As outras cores ficam só nas etiquetas e na decoração.
-3. **Degradê é raro:** não use degradê em texto, botão, borda nem divisor. Ele existe só em `.pds-capa`. Se precisar de um novo, use `in oklab` e só cores da paleta, para não ficar cinza no meio.
-4. **Nada de fundo branco (#FFF) ou creme** atrás do conteúdo. No claro, o fundo é `--pds-fundo`.
-5. **Sem texto dentro da arte.** As barras e a capa nunca têm palavras, ícones ou código legível.
-6. **Sem clichês de template:** nada de rótulos em MAIÚSCULAS espaçadas acima de títulos, emojis decorando títulos ou botões em pílula com degradê.
-7. **Tipografia leve:** corpo em 300, títulos de seção em 500, nome e h1 em 700. Tamanhos contidos (corpo 0.875rem).
-8. **Contraste:** texto só nas combinações da tabela.
-9. Respeite `prefers-reduced-motion`. As transições são de 0.3s, só de cor e fundo, e o deslize da seta.
+`.pds-codigo`, `.pds-barras`, `.pds-capa` e `.pds-pontos` são da versão anterior. Não use em projeto novo.
 
 ## Exemplo (HTML)
 ```html
 <body>
-  <header class="pds-codigo" style="padding: 6rem 1.5rem 5rem">
-    <h1>Alice Oliveira</h1>
-    <p class="pds-texto-suave">Desenvolvedora full stack · React, TypeScript, C#/.NET e SQL Server.</p>
-    <a class="pds-botao" href="#projetos">Ver projetos</a>
-    <a class="pds-link-seta" href="curriculo.pdf">Currículo completo</a>
-  </header>
-  <section>
-    <h2 class="pds-secao">Projetos</h2>
-    <a class="pds-cartao" href="https://github.com/...">
-      <h3 class="pds-cartao__titulo">Encurtador de links</h3>
-      <p class="pds-texto-suave">Descrição curta.</p>
-      <span class="pds-etiqueta pds-etiqueta--coral">React</span>
-      <span class="pds-etiqueta pds-etiqueta--roxo">.NET</span>
-    </a>
-  </section>
+  <div class="pds-folha">
+    <nav class="pds-nav" aria-label="Principal">
+      <ul class="pds-nav__links">
+        <li><a class="pds-nav__link" href="/" aria-current="page">Projetos</a></li>
+        <li><a class="pds-nav__link" href="/contato">Contato</a></li>
+      </ul>
+    </nav>
+    <header style="padding: 2rem 0 3rem">
+      <h1 class="pds-nome">Alice Oliveira</h1>
+      <p class="pds-texto-suave" style="max-width: 30rem; margin: 1.2rem 0 1.8rem">Desenvolvedora full stack.</p>
+      <a class="pds-botao" href="#projetos">Ver projetos</a>
+      <div class="pds-blocos" aria-hidden="true" style="margin-top: 3rem">
+        <div class="pds-fila"><i data-pintura="fundo"></i><i></i><i data-pintura="fundo"></i><i data-pintura="fundo"></i><i></i></div>
+        <div class="pds-fila"><i></i><i data-pintura="fundo"></i><i data-pintura="fundo"></i><i></i><i data-pintura="fundo"></i></div>
+      </div>
+    </header>
+    <section class="pds-cartao" id="projetos">
+      <h2>Projetos</h2>
+      <ul class="pds-lista">
+        <li><a href="/links"><b>Encurtador de links</b><span class="pds-texto-suave">React, .NET</span><span class="pds-lista__guia"></span><b>No ar</b></a></li>
+      </ul>
+    </section>
+  </div>
 </body>
 ```
 
 ## Exemplo (React)
 ```tsx
 import "./por-do-sol.css";
+import "./estampa-codigo.css";
 
-const cores = ["coral", "roxo", "magenta", "pessego"];
+type Pintura = "borda" | "faixa" | "canto" | "lado" | "suave";
 
-export function Projeto({ nome, url, techs }: { nome: string; url: string; techs: string[] }) {
+export function Cartao({ titulo, pintura, children }: { titulo: string; pintura?: Pintura; children: React.ReactNode }) {
   return (
-    <a className="pds-cartao" href={url}>
-      <h3 className="pds-cartao__titulo">{nome}</h3>
-      {techs.map((t, i) => (
-        <span key={t} className={`pds-etiqueta pds-etiqueta--${cores[i % cores.length]}`}>{t}</span>
-      ))}
-    </a>
+    <div className="pds-cartao" data-pintura={pintura}>
+      <h3 className="pds-cartao__titulo">{titulo}</h3>
+      {children}
+    </div>
   );
 }
 ```
 
+## Botão de tema (opcional: a cor nova se abre a partir do botão)
+```js
+async function trocarTema(botao) {
+  const raiz = document.documentElement;
+  const atual = raiz.dataset.tema || (matchMedia("(prefers-color-scheme: light)").matches ? "claro" : "escuro");
+  const trocar = () => { raiz.dataset.tema = atual === "claro" ? "escuro" : "claro"; };
+  if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return trocar();
+  const b = botao.getBoundingClientRect();
+  raiz.style.setProperty("--pds-x", b.x + b.width / 2 + "px");
+  raiz.style.setProperty("--pds-y", b.y + b.height / 2 + "px");
+  raiz.dataset.pdsAbre = "";
+  try { await document.startViewTransition(trocar).finished; } finally { delete raiz.dataset.pdsAbre; }
+}
+```
+
+## Pedir uma estampa nova
+Troque o que está entre colchetes e cole na IA, com este repositório aberto.
+
+**Criar:**
+```text
+Leia o DESIGN.md e o scripts/pintar-estampas.py deste design system e crie uma estampa nova.
+
+Nome: [marinho]
+Tema: [conchas, estrelas-do-mar e algas]
+Ritmo: [motivos soltos e espaçados / peças encaixadas / linhas]
+Clima: [calmo, poucos elementos grandes]
+Referência: [cole uma imagem, só como inspiração, sem copiar]
+
+Regras:
+1. Desenhe por código, no scripts/pintar-estampas.py, com o mesmo pincel das outras. Não use a imagem de referência direto.
+2. Use só as cores de PAL. De noite, use as sombras de SOM: cada cor escurece para o magenta ou o violeta, nunca para preto, cinza ou marrom.
+3. Tem que parecer aquarela: pinceladas únicas, tinta mais forte na beira e mais aguada no meio, contorno irregular. Nada de forma lisa de vetor.
+4. Faça as duas versões, no claro e na noite. A completa repete sem emenda e não deixa buraco vazio em uma barra fina. A esparsa (canto, mini, topo e base) usa motivos inteiros que vão rareando, sem corte e sem transparência.
+5. A repetição não pode chamar atenção: varie ângulo, cor e posição, e não embole os motivos.
+6. O tamanho fica entre 280 e 400px, com motivos que se reconhecem de longe.
+7. Entregue os 10 arquivos em estampas/, o estampa-[nome].css igual aos outros, e inclua a estampa no index.html e nas listas do DESIGN.md e do README.md.
+
+Antes de terminar, me mostre a estampa repetida em 3 por 3, em uma barra de progresso, em uma moldura e em um canto, no claro e no escuro. Olhe as imagens e corrija o que não seguir as regras.
+```
+
+**Ajustar uma que já existe:**
+```text
+Ajuste a estampa [ramos], sem mexer nas outras.
+
+O que me incomoda: [a repetição está embolada]
+Onde: [versão completa / esparsa], no [claro / escuro]
+O que eu gosto e deve ficar: [as cores e as folhas]
+
+Siga as regras de "Pedir uma estampa nova" do DESIGN.md. Pinte de novo, compare antes e depois lado a lado, e me mostre em uma barra, uma moldura e um canto.
+```
+
 ## Arquivos
-- `por-do-sol.css`: tudo (tokens, base, componentes). É o único obrigatório.
-- `assets/codigo-abstrato.svg` e `codigo-abstrato-claro.svg`: as barras de código (o CSS já aponta para eles).
+- `por-do-sol.css`: tokens, base, componentes e pintura. Obrigatório.
+- `estampa-<nome>.css` e `estampas/<nome>*.webp`: uma estampa. Copie só a do projeto.
+- `assets/`: as barras da versão anterior. O CSS ainda aponta para elas, então copie junto.
+- `por-do-sol.js`: opcional, só para `festejar()`. `import { festejar } from "./por-do-sol.js"`.
 - `tailwind.css`: opcional, para Tailwind v4.
 - `index.html`: a documentação, publicada em https://aliceoq.github.io/design-system/
-- `scripts/gerar-codigo.py`: gera os SVGs com o mesmo algoritmo da capa.
+- `scripts/pintar-estampas.py`: pinta as estampas. `scripts/gerar-codigo.py`: gera os SVGs de `assets/`.

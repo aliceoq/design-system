@@ -1,0 +1,14 @@
+/* Estampa "retalhos" do Pôr do sol. Deixe na mesma pasta do por-do-sol.css, com as imagens em estampas/retalhos*.webp. */
+:where(:root), [data-estampa="retalhos"] {
+  --pds-estampa-tam: 340px;
+  --pds-dia: url("estampas/retalhos.webp");
+  --pds-dia-canto: url("estampas/retalhos-canto.webp");
+  --pds-dia-mini: url("estampas/retalhos-mini.webp");
+  --pds-dia-topo: url("estampas/retalhos-topo.webp");
+  --pds-dia-base: url("estampas/retalhos-base.webp");
+  --pds-noite: url("estampas/retalhos-noite.webp");
+  --pds-noite-canto: url("estampas/retalhos-canto-noite.webp");
+  --pds-noite-mini: url("estampas/retalhos-mini-noite.webp");
+  --pds-noite-topo: url("estampas/retalhos-topo-noite.webp");
+  --pds-noite-base: url("estampas/retalhos-base-noite.webp");
+}

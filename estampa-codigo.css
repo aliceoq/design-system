@@ -1,0 +1,14 @@
+/* Estampa "codigo" do Pôr do sol. Deixe na mesma pasta do por-do-sol.css, com as imagens em estampas/codigo*.webp. */
+:where(:root), [data-estampa="codigo"] {
+  --pds-estampa-tam: 340px;
+  --pds-dia: url("estampas/codigo.webp");
+  --pds-dia-canto: url("estampas/codigo-canto.webp");
+  --pds-dia-mini: url("estampas/codigo-mini.webp");
+  --pds-dia-topo: url("estampas/codigo-topo.webp");
+  --pds-dia-base: url("estampas/codigo-base.webp");
+  --pds-noite: url("estampas/codigo-noite.webp");
+  --pds-noite-canto: url("estampas/codigo-canto-noite.webp");
+  --pds-noite-mini: url("estampas/codigo-mini-noite.webp");
+  --pds-noite-topo: url("estampas/codigo-topo-noite.webp");
+  --pds-noite-base: url("estampas/codigo-base-noite.webp");
+}

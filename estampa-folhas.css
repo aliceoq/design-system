@@ -1,0 +1,14 @@
+/* Estampa "folhas" do Pôr do sol. Deixe na mesma pasta do por-do-sol.css, com as imagens em estampas/folhas*.webp. */
+:where(:root), [data-estampa="folhas"] {
+  --pds-estampa-tam: 340px;
+  --pds-dia: url("estampas/folhas.webp");
+  --pds-dia-canto: url("estampas/folhas-canto.webp");
+  --pds-dia-mini: url("estampas/folhas-mini.webp");
+  --pds-dia-topo: url("estampas/folhas-topo.webp");
+  --pds-dia-base: url("estampas/folhas-base.webp");
+  --pds-noite: url("estampas/folhas-noite.webp");
+  --pds-noite-canto: url("estampas/folhas-canto-noite.webp");
+  --pds-noite-mini: url("estampas/folhas-mini-noite.webp");
+  --pds-noite-topo: url("estampas/folhas-topo-noite.webp");
+  --pds-noite-base: url("estampas/folhas-base-noite.webp");
+}

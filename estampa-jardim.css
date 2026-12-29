@@ -1,0 +1,14 @@
+/* Estampa "jardim" do Pôr do sol. Deixe na mesma pasta do por-do-sol.css, com as imagens em estampas/jardim*.webp. */
+:where(:root), [data-estampa="jardim"] {
+  --pds-estampa-tam: 330px;
+  --pds-dia: url("estampas/jardim.webp");
+  --pds-dia-canto: url("estampas/jardim-canto.webp");
+  --pds-dia-mini: url("estampas/jardim-mini.webp");
+  --pds-dia-topo: url("estampas/jardim-topo.webp");
+  --pds-dia-base: url("estampas/jardim-base.webp");
+  --pds-noite: url("estampas/jardim-noite.webp");
+  --pds-noite-canto: url("estampas/jardim-canto-noite.webp");
+  --pds-noite-mini: url("estampas/jardim-mini-noite.webp");
+  --pds-noite-topo: url("estampas/jardim-topo-noite.webp");
+  --pds-noite-base: url("estampas/jardim-base-noite.webp");
+}

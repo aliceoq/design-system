@@ -1,0 +1,14 @@
+/* Estampa "listras" do Pôr do sol. Deixe na mesma pasta do por-do-sol.css, com as imagens em estampas/listras*.webp. */
+:where(:root), [data-estampa="listras"] {
+  --pds-estampa-tam: 320px;
+  --pds-dia: url("estampas/listras.webp");
+  --pds-dia-canto: url("estampas/listras-canto.webp");
+  --pds-dia-mini: url("estampas/listras-mini.webp");
+  --pds-dia-topo: url("estampas/listras-topo.webp");
+  --pds-dia-base: url("estampas/listras-base.webp");
+  --pds-noite: url("estampas/listras-noite.webp");
+  --pds-noite-canto: url("estampas/listras-canto-noite.webp");
+  --pds-noite-mini: url("estampas/listras-mini-noite.webp");
+  --pds-noite-topo: url("estampas/listras-topo-noite.webp");
+  --pds-noite-base: url("estampas/listras-base-noite.webp");
+}

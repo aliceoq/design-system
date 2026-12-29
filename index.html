@@ -12,6 +12,13 @@
   <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
   <meta name="theme-color" content="#150E20">
+  <script>
+    // Tema que a pessoa escolheu antes; vem antes do CSS para a página não piscar
+    try {
+      const salvo = localStorage.getItem("tema");
+      if (salvo === "claro" || salvo === "escuro") document.documentElement.dataset.tema = salvo;
+    } catch { /* sem localStorage, vale o tema do sistema */ }
+  </script>
   <link rel="stylesheet" href="por-do-sol.css">
   <link rel="stylesheet" href="estampa-codigo.css">
   <link rel="stylesheet" href="estampa-simbolos.css">
@@ -1172,7 +1179,9 @@ botao.addEventListener("click", async () =&gt; {
   /* ---------- Tema ---------- */
   $("#tema").addEventListener("click", async e => {
     const atual = raiz.dataset.tema || (matchMedia("(prefers-color-scheme: light)").matches ? "claro" : "escuro");
-    const trocar = () => { raiz.dataset.tema = atual === "claro" ? "escuro" : "claro"; };
+    const novo = atual === "claro" ? "escuro" : "claro";
+    const trocar = () => { raiz.dataset.tema = novo; };
+    try { localStorage.setItem("tema", novo); } catch { /* a escolha vale só nesta visita */ }
     if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return trocar();
     // a cor nova se abre a partir do botão
     const b = e.currentTarget.getBoundingClientRect();
